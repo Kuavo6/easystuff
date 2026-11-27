@@ -1,0 +1,15 @@
+{
+  "name": "EasyStuff",
+  "short_name": "EasyStuff",
+  "description": "Générateur de stuff pour le serveur Dofus Aléa",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080B12",
+  "theme_color": "#080B12",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
