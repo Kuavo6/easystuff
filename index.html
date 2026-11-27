@@ -269,20 +269,62 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bfmb:hover{border-color:var(--vi2)}
 .tile button.nm{all:unset;cursor:pointer;font-weight:800;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .tile button.nm:hover{text-decoration:underline}.tile button.nm:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
-.fm-it{margin:0 0 6px;font-size:15px}
-.fm-bar{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden}
-.fm-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--vi2))}
-.fm-b{display:grid;gap:8px;padding:12px 14px 16px}
-.fm-b h3{margin:6px 0 0;font-size:16px}
-.fm-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--panel)}
-.fm-n small{display:block;color:var(--mut);font-size:13px}
-.fm-v{width:5.2em;font-size:16px;min-height:38px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 6px}
-.fm-v1{font-weight:800;padding:0 6px}
-.fm-w{color:var(--mut);white-space:nowrap}
-.fm-q{margin:0}
-.fm-add{display:flex;gap:8px;flex-wrap:wrap;margin:0}
-.fm-add select{flex:1 1 15em;min-width:0;min-height:42px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.fm-add input{width:6.5em;min-height:42px;font-size:16px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px}
+/* fenêtre Exos et overs : en-tête de la pièce, jauge du budget par stat, cartes PA/PM/PO, lignes à icônes comme Ton objectif */
+.fm-hd{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.fm-sl{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:11px;background:var(--panel2);border:1px solid var(--line2);color:var(--mut)}
+.fm-sl svg{width:24px;height:24px}
+.fm-hd b{display:block;font-size:17px;line-height:1.2}
+.fm-hd small{display:block;margin-top:2px;color:var(--mut);font-size:13px}
+.fm-it{display:flex;align-items:baseline;gap:6px;margin:0 0 7px;font-size:14px;color:var(--mut)}
+.fm-it b{color:var(--ink);font-size:16px}
+.fm-it .fm-left{margin-left:auto;font-size:13px}
+.fm-bar{display:flex;gap:2px;height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.fm-bar i{display:block;height:100%;min-width:4px}
+.fm-b{display:grid;gap:10px;padding:12px 14px 14px}
+.fm-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:4px 0 0;font-size:17px}
+.fm-h small{font:600 12.5px/1.3 "Nunito Sans",sans-serif;color:var(--mut)}
+.fm-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fm-xc{display:grid;justify-items:center;align-content:start;gap:4px;min-height:108px;padding:11px 6px 9px;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.fm-xc .ic,.fm-xc .ic svg{width:30px;height:30px}
+.fm-xc b{font-size:17px;line-height:1.1}
+.fm-xc small{font-size:12px;line-height:1.25;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.fm-xc:hover:not(:disabled){border-color:var(--acc2)}
+.fm-xc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fm-xc.on{border-color:var(--acc);background:linear-gradient(180deg,rgba(79,179,196,.2),rgba(79,179,196,.05));box-shadow:inset 0 0 0 1px var(--acc)}
+.fm-xc.on small{color:var(--acc)}
+.fm-xc:disabled{opacity:.42;cursor:not-allowed}
+.fm-ls{display:grid;gap:6px}
+.fm-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.fm-row.on{border-color:var(--acc2);background:#0F1C27}
+.fm-row.off{opacity:.55}
+.fm-sn{display:block;font-weight:700;line-height:1.2}
+.fm-row small{display:block;margin-top:1px;color:var(--mut);font-size:12.5px;line-height:1.25}
+.fm-row.on small b{color:var(--acc)}
+.fm-st{display:flex;align-items:center;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--bg)}
+.fm-st button{width:34px;min-height:36px;border:0;background:transparent;color:var(--ink);font:800 19px/1 "Nunito Sans",sans-serif;cursor:pointer}
+.fm-st button:hover:not(:disabled){background:var(--panel2)}
+.fm-st button:disabled{color:var(--line2);cursor:default}
+.fm-st .fm-v{width:3.4em;min-height:36px;box-sizing:border-box;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font-size:16px;text-align:center;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
+.fm-st .fm-v::-webkit-inner-spin-button,.fm-st .fm-v::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.fm-mx,.fm-del{min-height:36px;border:1px solid var(--line2);border-radius:9px;background:transparent;color:var(--mut);font:800 13px/1 "Nunito Sans",sans-serif;cursor:pointer}
+.fm-mx{padding:0 9px}.fm-del{min-width:36px;font-size:16px}
+.fm-mx:hover:not(:disabled),.fm-del:hover{color:var(--ink);border-color:var(--acc2)}
+.fm-mx:disabled{opacity:.35;cursor:default}
+.fm-none{margin:0;color:var(--mut)}
+.fm-more,.fm-rules{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--panel)}
+.fm-more>summary,.fm-rules>summary{cursor:pointer;font-weight:700}
+.fm-more[open]>summary,.fm-rules[open]>summary{margin-bottom:8px}
+.fm-rules .note{margin:0}
+.fm-add{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.fm-add select{flex:1 1 14em;min-width:0;min-height:42px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fm-add input{width:6em;min-height:42px;font-size:16px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px}
+.fm-ft{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}
+.fm-ft .btn{min-width:8em}
+@media(max-width:380px){.fm-b{padding:12px 10px}.fm-row{gap:6px;padding:6px}.fm-st button{width:30px}.fm-st .fm-v{width:2.9em}.fm-mx{padding:0 7px}}
+/* tuile : exos et overs en pastilles à icône */
+.fml.on{display:flex;flex-wrap:wrap;gap:3px 9px}
+.fmc{display:inline-flex;align-items:center;gap:3px;color:var(--ink);font-weight:800}
+.fmc .ic,.fmc .ic svg{width:16px;height:16px}
 #fmhint{margin:0}
 .fm .btn:disabled,.pdlg .btn:disabled{opacity:.42;cursor:not-allowed}
 .pk-o{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -660,7 +702,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
 <div class="runbar"><div class="in"><div class="st" id="status"></div><button type="button" class="btn ghost" id="stop" hidden>Arrêter</button><button type="button" class="go" id="go" title="Garde les pièces gardées (cadenas fermé) et choisit les autres pour ton objectif">Générer</button></div></div>
 
 <script type="application/json" id="example">{"example":true,"ui":{"v":1,"elems":["Feu"],"ratio":2,"portee":"distance","level":200,"minItemLevel":1,"apogee":true,"tier":0,"exo":{"AP":true,"MP":true,"Range":false},"base":{"AP":7,"MP":3},"equiv":{"pow":true,"dmg":true,"crit":false},"weights":{"Intelligence":1,"Fire Damage":2,"% Spell Damage":15,"% Ranged Damage":15},"mins":{},"caps":{"AP":12,"MP":6,"Range":4,"% Neutral Resistance":30,"% Earth Resistance":30,"% Fire Resistance":30,"% Water Resistance":30,"% Air Resistance":30},"items":{},"nResults":3,"diff":2,"timeLimit":30,"pet":true,"dropOnly":false,"parcho":{}},"results":[{"ids":[11563,32121,21224,19608,22192,22190,18002,22191,224,7520],"optimal":true,"status":"Optimal","score":81169,"wscore":1169,"ms":7126},{"ids":[15746,22189,15699,15187,22192,15186,15747,22191,224,8154],"optimal":true,"status":"Optimal","score":81134,"wscore":1134,"ms":11477},{"ids":[14065,22189,14130,9455,22192,8287,14064,22191,180,11971],"optimal":true,"status":"Optimal","score":81126,"wscore":1126,"ms":15138}],"pool":1814,"ms":33768}</script>
-<script src="engine-v77.js"></script>
+<script src="engine-v78.js"></script>
 <script>
 {
 const A = window.AleaEngine;
@@ -1043,7 +1085,7 @@ let bilanP = null;
 function loadBilan() {
   if (self.Bilan && self.BILAN_DATA) return Promise.resolve(self.Bilan);
   return bilanP || (bilanP = new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'bilan-v77.js';
+    const sc = document.createElement('script'); sc.src = 'bilan-v78.js';
     sc.onload = () => self.Bilan ? res(self.Bilan) : rej(new Error('bilan'));
     sc.onerror = () => { bilanP = null; rej(new Error('bilan')); };
     document.head.appendChild(sc);
@@ -1797,7 +1839,7 @@ let DET = null, dlgIdx = 0;
 function loadDetails() { return DET || (DET = fetch('details.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))); }
 /* obtention sur Aléa (recettes, drops, coffres), lue dans les données du client : chargée à la demande */
 let OBT = null;
-function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v77').then(r => r.ok ? r.json() : null).catch(() => null)); }
+function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v78').then(r => r.ok ? r.json() : null).catch(() => null)); }
 const pc = x => String(x).replace('.', ',') + '\u00a0%';
 function obtSec(it, ob) {
   if (!ob) return '';
@@ -2184,7 +2226,8 @@ function btile(it, slot, k, V) {
   const lv = A.isPet(it) ? `${esc(it[3])} · stats max` : m !== 1 ? `Niv ${it[5]} → 200 ×${nm(m)}` : `Niv ${it[5]}`;
   const tsel = A.isPet(it) ? '' : `<select class="btier" data-btier="${it[0]}" aria-label="Résonance de ${esc(it[1])}" title="Résonance de la pièce : le palier global (Règles du calcul) ou un palier pour cette pièce">${tierGlobal()}${A.TIER_NAMES.map((n, i) => `<option value="${i}"${o.tier != null && o.tier !== '' && +o.tier === i ? ' selected' : ''}>${esc(n)}</option>`).join('')}</optgroup></select>`;
   const fl = B.f[k] || [];
-  const fm = A.isPet(it) ? '' : `<button type="button" class="bfmb${fl.length ? ' on' : ''}" data-bfm="${k}" aria-label="Exos et overs de ${esc(it[1])}" title="Exos et overs de la pièce"><span class="fml${fl.length ? ' on' : ''}">${fl.length ? fl.map(l => esc(fmLab(it, l))).join(' · ') : '+ Exo / over'}</span></button>`;
+  const chip = l => `<span class="fmc" title="${esc(fmLab(it, l))}">${ic(l[0])}${EXK.includes(l[0]) ? EXL[l[0]] : `+${n0(l[1])} ${fmAbbr(l[0])}`}</span>`;
+  const fm = A.isPet(it) ? '' : `<button type="button" class="bfmb${fl.length ? ' on' : ''}" data-bfm="${k}" aria-label="Exos et overs de ${esc(it[1])}${fl.length ? ' : ' + esc(fl.map(l => fmLab(it, l)).join(', ')) : ''}" title="Exos et overs de la pièce"><span class="fml${fl.length ? ' on' : ''}">${fl.length ? fl.map(chip).join(' ') : '+ Exo / over'}</span></button>`;
   const lk = !!B.lk[k];
   const lock = `<button type="button" class="lkb" data-block="${k}" aria-pressed="${lk}" aria-label="Pièce gardée : ${esc(it[1])}" title="${lk ? 'Pièce gardée : « Générer » ne la change pas. Touche pour la libérer.' : 'Pièce libre : « Générer » peut la remplacer. Touche pour la garder.'}"><svg aria-hidden="true"><use href="#i-${lk ? 'lock' : 'unlock'}"/></svg></button>`;
   return `<div class="tile${lk ? ' lk' : ''}" data-bid="${it[0]}"><div class="sl">${icon}${SLOT_FR[slot]}${lock}</div>
@@ -2314,7 +2357,7 @@ function shareBuild() {
 let fmK = null;
 function openFM(k) {
   if (B.ids[k] == null || !E.byId[B.ids[k]]) return;
-  fmK = k; paintFM();
+  fmK = k; $('#fmdlg').innerHTML = ''; paintFM();
   const dl = $('#fmdlg');
   try { dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
   dl.querySelector('[data-fmx]').focus();
@@ -2336,42 +2379,95 @@ function fmHint() {
   if (!c || !sel || !inp) return;
   const st = sel.value, mx = st ? c.max(st, 0) : 0, ov = st && natural(c.it, st);
   inp.max = String(Math.max(1, mx)); if (!(+inp.value >= 1 && +inp.value <= mx)) inp.value = String(Math.max(1, mx));
-  $('#fmhint').innerHTML = !st ? '' : `${ov ? `Over : ${n0(c.M(st))} → ${n0(c.M(st) + mx)} au plus` : `Exo : +${n0(mx)} au plus`} · poids ${n2(fmW(st))} par point${ov ? '' : ''}.`;
+  $('#fmhint').innerHTML = !st ? 'Aucune autre stat ne tient sur cette pièce.' : `${ov ? `Over : ${n0(c.M(st))} → ${n0(c.M(st) + mx)} au plus` : `Exo : +${n0(mx)} au plus`} · poids ${n2(fmW(st))} par point.`;
+}
+/* couleur d'une stat : celle de son icône (premier « fill » du symbole), pour la jauge du budget */
+const ICOL = {};
+function icCol(st) {
+  if (ICOL[st]) return ICOL[st];
+  const s = document.getElementById(ICON[st] || st), p = s && s.querySelector('[fill]:not([fill="none"])');
+  return (ICOL[st] = (p && p.getAttribute('fill')) || 'var(--acc)');
 }
 function paintFM() {
   const c = fmCtx(), dl = $('#fmdlg');
   if (!c) { if (dl.open) dl.close(); return; }
-  const { k, it, L, used, M, max, why } = c, left = FM_BUDGET - used;
-  const rows = L.map(([st, v]) => {
-    const ov = natural(it, st);
-    return `<div class="fm-r"><span class="fm-n"><b>${ov ? 'Over' : 'Exo'}</b> ${esc(TLAB[st] || FR[st])}${ov ? `<small>${n0(M(st))} → ${n0(M(st) + v)}</small>` : ''}</span>${EXK.includes(st) ? '<span class="fm-v1">+1</span>' : `<input type="number" class="fm-v" inputmode="numeric" min="1" max="${max(st, v)}" step="1" value="${v}" data-fmv="${st}" aria-label="${esc(TLAB[st])} : valeur">`}<small class="fm-w">poids ${n2(v * fmW(st))}</small><button type="button" class="kx" data-fmdel="${st}" aria-label="Retirer ${esc(TLAB[st])}">×</button></div>`;
-  }).join('');
+  const { k, it, L, used, M, max, why } = c, left = FM_BUDGET - used, es = fmEs(), slot = ORDER[k];
+  const sc = dl.scrollTop, was = sel => { const d = dl.querySelector(sel); return !!(d && d.open); };
+  const m = E.mult(it, es), tier = E.tierOf(it, es), lab = st => esc(TLAB[st] || FR[st]);
+  const lv = m !== 1 ? `Niv ${it[5]} → 200 ×${nm(m)}` : `Niv ${it[5]}`;
+  /* jauge : une part par ligne, à la couleur de sa stat */
+  const seg = L.map(([st, v]) => { const w = v * fmW(st); return `<i style="width:${Math.min(100, w / FM_BUDGET * 100)}%;background:${icCol(st)}" title="${esc(fmLab(it, [st, v]))} : poids ${n2(w)}"></i>`; }).join('');
+  /* exos PA, PM, PO : une carte chacun */
   const swap = L.find(l => EXK.includes(l[0]));
-  const quick = EXK.map(st => {
-    const w = why(st), from = exoAt(st, k), tip = w || [from ? `déplacé depuis ${from}` : '', swap ? `remplace l'exo ${EXL[swap[0]]}, qui va sur une autre pièce` : ''].filter(Boolean).join(' ; ');
-    return `<button type="button" class="btn ghost" data-fmadd="${st}"${w ? ' disabled' : ''}${tip ? ` title="${esc(tip)}"` : ''}>Exo ${EXL[st]}${!w && from ? ' (déplacer ici)' : !w && swap ? ` (à la place du ${EXL[swap[0]]})` : ''}</button>`;
+  const cards = EXK.map(st => {
+    const on = L.some(l => l[0] === st), w = on ? '' : why(st), from = on || w ? null : exoAt(st, k), sw = on || w || !swap ? null : swap[0];
+    const sub = on ? 'Sur cette pièce · retirer' : w || (from ? `Déplacer depuis ${from}` : sw ? `À la place du ${EXL[sw]}` : `Poids ${n0(fmW(st))}`);
+    const tip = on ? `Retirer l'exo ${EXL[st]} de cette pièce` : w || [from ? `déplacé depuis ${from}` : '', sw ? `remplace l'exo ${EXL[sw]}, qui va sur une autre pièce` : ''].filter(Boolean).join(' ; ') || `Ajouter l'exo ${EXL[st]} (poids ${n0(fmW(st))})`;
+    return `<button type="button" class="fm-xc${on ? ' on' : ''}" ${on ? `data-fmdel="${st}" aria-pressed="true"` : `data-fmadd="${st}" aria-pressed="false"`}${w ? ' disabled' : ''} title="${esc(tip)}">${ic(st)}<b>+1 ${EXL[st]}</b><small>${esc(sub)}</small></button>`;
   }).join('');
-  const opts = GROUPS.map(([g, ks]) => `<optgroup label="${esc(g)}">${ks.filter(st => fmW(st) > 0).map(st => {
-    const w = why(st);
-    return `<option value="${st}"${w ? ' disabled' : ''}>${esc(TLAB[st] || FR[st])} · ${w || `${natural(it, st) ? 'over' : 'exo'}, +${n0(max(st, 0))} au plus`}</option>`;
-  }).join('')}</optgroup>`).join('');
-  const all = GROUPS.flatMap(g => g[1]).filter(st => fmW(st) > 0 && !why(st)), first = all.find(st => !EXK.includes(st)) || all[0] || '';   // PA, PM, PO ont leurs boutons
+  /* une ligne : over d'une stat de la pièce ou exo d'une autre stat, avec − valeur + */
+  const row = (st, over) => {
+    const v = ((L.find(l => l[0] === st) || [])[1]) || 0, w = v ? '' : why(st), mx = v ? max(st, v) : w ? 0 : max(st, 0);
+    const sub = over ? (v ? `${n0(M(st))} → <b>${n0(M(st) + v)}</b> · poids ${n2(v * fmW(st))}` : `jet max ${n0(M(st))}${w ? ` · ${esc(FM_SHORT[w] || w)}` : ''}`)
+      : `exo <b>+${n0(v)}</b> · poids ${n2(v * fmW(st))}`;
+    const step = `<span class="fm-st"><button type="button" data-fmdec="${st}" aria-label="${lab(st)} : un de moins"${v ? '' : ' disabled'}>−</button>`
+      + `<input type="number" class="fm-v" data-fmv="${st}" inputmode="numeric" min="0" max="${Math.max(v, mx)}" step="1" value="${v || ''}" placeholder="0" aria-label="${over ? 'Over' : 'Exo'} ${lab(st)}"${v || mx ? '' : ' disabled'}>`
+      + `<button type="button" data-fminc="${st}" aria-label="${lab(st)} : un de plus"${mx > v ? '' : ' disabled'}>+</button></span>`;
+    const end = over ? `<button type="button" class="fm-mx" data-fmmax="${st}"${mx > v ? ` title="Monter à +${n0(mx)}"` : ' disabled title="Déjà au maximum"'}>Max</button>`
+      : `<button type="button" class="fm-del" data-fmdel="${st}" aria-label="Retirer l'exo ${lab(st)}" title="Retirer">×</button>`;
+    return `<div class="fm-row${v ? ' fm-r on' : ''}${v || mx ? '' : ' off'}">${ic(st)}<span><span class="fm-sn">${lab(st)}</span><small>${sub}</small></span>${step}${end}</div>`;
+  };
+  const order = GROUPS.flatMap(g => g[1]);
+  const overs = order.filter(st => !EXK.includes(st) && fmW(st) > 0 && natural(it, st) && M(st) > 0)
+    .map((st, i) => [st, !L.some(l => l[0] === st) && !!why(st), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);   // lignes possibles d'abord
+  const others = L.filter(l => !EXK.includes(l[0]) && !natural(it, l[0]));
+  const cand = order.filter(st => !EXK.includes(st) && fmW(st) > 0 && !natural(it, st) && !L.some(l => l[0] === st));
+  const opts = GROUPS.map(([g, ks]) => {
+    const o = ks.filter(st => cand.includes(st)).map(st => { const w = why(st); return `<option value="${st}"${w ? ' disabled' : ''}>${lab(st)} · ${w || `+${n0(max(st, 0))} au plus`}</option>`; }).join('');
+    return o ? `<optgroup label="${esc(g)}">${o}</optgroup>` : '';
+  }).join('');
+  const first = cand.find(st => !why(st)) || '';
   dl.innerHTML = `<div class="pk-top"><div class="pk-h"><h2 id="fm-t">Exos et overs</h2><button type="button" class="kx" data-fmx aria-label="Fermer">×</button></div>
-    <p class="fm-it"><b>${esc(it[1])}</b> · ${SLOT_FR[ORDER[k]]} · poids <b>${n2(used)}</b> / ${FM_BUDGET}${left > 0 && used > 0 ? ` (reste ${n2(left)})` : ''}</p><div class="fm-bar" aria-hidden="true"><i style="width:${Math.min(100, used / FM_BUDGET * 100)}%"></i></div></div>
-    <div class="fm-b">${rows || '<p class="hint">Ni exo ni over sur cette pièce.</p>'}
-    <h3>Ajouter</h3>
-    <p class="shr fm-q">${quick}</p>
-    <p class="fm-add"><select id="fmst" aria-label="Stat de l'exo ou de l'over">${opts}</select><input type="number" id="fmval" inputmode="numeric" min="1" step="1" aria-label="Valeur à ajouter"><button type="button" class="btn" data-fmok${first ? '' : ' disabled'}>Ajouter</button></p>
-    <p class="hint" id="fmhint"></p>
-    <p class="note">Règles d'Aléa : une ligne ne dépasse pas un poids de 101 et les over et exos d'une pièce partagent un budget de 101 (PA 100, PM 90, PO 51, invocation 30, % critique 10, % résistance 6, Vitalité 0,25…). Équipés, un seul PA, un seul PM et une seule PO exotiques comptent. Les valeurs s'ajoutent à la pièce telle qu'elle est, Apogée et Résonance comprises.</p></div>`;
+    <div class="fm-hd"><span class="fm-sl"><svg aria-hidden="true"><use href="#i-${slot}"/></svg></span><div><b>${esc(it[1])}</b><small>${SLOT_FR[slot]} · ${lv} · ${esc(tier ? A.TIER_NAMES[tier] : 'Sans Résonance')}</small></div></div>
+    <p class="fm-it"><span>Budget de forgemagie</span> <b>${n2(used)}</b> / ${FM_BUDGET}<span class="fm-left">${left > 0 ? `reste ${n2(left)}` : 'plein'}</span></p>
+    <div class="fm-bar" role="img" aria-label="Poids utilisé : ${n2(used)} sur ${FM_BUDGET}">${seg}</div></div>
+    <div class="fm-b">
+    <h3 class="fm-h">Exo <small>+1, un seul de chaque compte dans le stuff</small></h3>
+    <div class="fm-ex">${cards}</div>
+    <h3 class="fm-h">Over <small>au-dessus du jet max, une ligne jusqu'à 101 de poids</small></h3>
+    <div class="fm-ls">${overs.map(st => row(st, true)).join('') || '<p class="fm-none">Aucune ligne à monter sur cette pièce.</p>'}</div>
+    <details class="fm-more"${others.length || was('.fm-more') ? ' open' : ''}><summary>Exo sur une autre stat${others.length ? ` (${others.length})` : ''}</summary>
+      ${others.length ? `<div class="fm-ls">${others.map(l => row(l[0], false)).join('')}</div>` : ''}
+      <p class="fm-add"><select id="fmst" aria-label="Stat de l'exo">${opts}</select><input type="number" id="fmval" inputmode="numeric" min="1" step="1" aria-label="Valeur de l'exo"><button type="button" class="btn" data-fmok${first ? '' : ' disabled'}>Ajouter</button></p>
+      <p class="hint" id="fmhint"></p></details>
+    <details class="fm-rules"${was('.fm-rules') ? ' open' : ''}><summary>Règles de la forgemagie</summary><p class="note">Une ligne ne dépasse pas un poids de 101 et les over et exos d'une pièce partagent un budget de 101 (PA 100, PM 90, PO 51, invocation 30, % critique 10, % résistance 6, Vitalité 0,25…). Équipés, un seul PA, un seul PM et une seule PO exotiques comptent. Les valeurs s'ajoutent à la pièce telle qu'elle est, Apogée et Résonance comprises.</p></details>
+    </div><div class="fm-ft"><button type="button" class="btn" data-fmx>Terminé</button></div>`;
   if (first) $('#fmst').value = first;
   fmHint();
+  dl.scrollTop = sc;
 }
+/* après un changement : la fenêtre est redessinée, le focus revient sur le même bouton (ou la ligne de la même stat) */
+const FM_FOCUS = ['fminc', 'fmdec', 'fmmax', 'fmv', 'fmadd', 'fmdel', 'fmok'];
+/* abréviation d'une stat sur la tuile, à côté de son icône (l'icône donne l'élément : feu + « Do » = Dommages Feu) */
+const FM_ABBR = { Vitality: 'Vi', Wisdom: 'Sa', Strength: 'Fo', Intelligence: 'Int', Chance: 'Cha', Agility: 'Agi', Power: 'Pui', Initiative: 'Ini',
+  Prospecting: 'PP', Summons: 'Invo', Critical: 'Cri', pods: 'Pods', Damage: 'Do', 'Critical Damage': 'Do Cri', 'Pushback Damage': 'Do Pou',
+  'Power (traps)': 'Pièges', Heals: 'Soins', '% Spell Damage': '% Sorts', '% Weapon Damage': '% Armes', '% Ranged Damage': '% Dist', '% Melee Damage': '% Mêlée',
+  '% Ranged Resistance': '% Rés Dist', '% Melee Resistance': '% Rés Mêlée', 'Critical Resistance': 'Rés Cri', 'Pushback Resistance': 'Rés Pou',
+  Lock: 'Tac', Dodge: 'Fui', 'AP Reduction': 'Ret PA', 'AP Parry': 'Esq PA', 'MP Reduction': 'Ret PM', 'MP Parry': 'Esq PM' };
+const fmAbbr = st => FM_ABBR[st] || (/^% .* Resistance$/.test(st) ? '% Rés' : / Resistance$/.test(st) ? 'Rés' : / Damage$/.test(st) ? 'Do' : '');
+const FM_SHORT = { 'ligne déjà à 101 de poids': 'au plafond (101 de poids)', 'pas assez de budget': 'budget plein' };
 function afterFM(ch) {
+  const dl = $('#fmdlg'), a = document.activeElement, mine = a && dl.contains(a) && a.dataset;
+  const key = mine ? FM_FOCUS.find(x => a.dataset[x] != null) : null, st = key ? a.dataset[key] : null, id = mine && a.id;
   if (ch) { syncExoCol(); changed(); } else renderBuild();
   paintFM();
-  const s = $('#fmst');   // la fenêtre est redessinée : le focus revient sur la liste des stats
-  if ($('#fmdlg').open) (s && !s.disabled ? s : $('#fmdlg [data-fmx]')).focus();
+  if (!dl.open) return;
+  const q = s => { const el = s && dl.querySelector(s); return el && !el.disabled ? el : null; };
+  const attr = x => `[data-${x}="${st}"]`;
+  /* jamais un champ de saisie par défaut : sur téléphone, il ouvrirait le clavier */
+  const alt = key === 'fmadd' ? 'fmdel' : key === 'fmdel' ? 'fmadd' : null;
+  (key && (q(attr(key)) || (alt && q(attr(alt))) || q(attr('fmdec')) || q(attr('fminc')) || q(attr('fmmax')))
+    || (id && q('#' + id)) || dl.querySelector('[data-fmx]')).focus();
 }
 /* lignes réduites ou retirées par un changement de réglage (palier, Apogée…) : pour le dire */
 function fmLost(f0, f1) {
@@ -2389,23 +2485,35 @@ function fmAdd(st, v) {
   const out = ex ? (B.f[k] || []).filter(l => EXK.includes(l[0]) && l[0] !== st) : [];   // l'exo PA, PM ou PO remplacé reste prévu : il va ailleurs
   let ch = false;
   if (ex) { B.f = B.f.map((L, j) => j === k ? L.filter(l => !EXK.includes(l[0])) : L.filter(l => l[0] !== st)); ch = setWant(st, true); }   // un seul PA, PM, PO exotique
-  B.f[k] = (B.f[k] || []).filter(l => l[0] !== st).concat([[st, Math.floor(v)]]);
+  const L0 = B.f[k] || [], had = L0.some(l => l[0] === st);   // une ligne modifiée garde sa place (tuile, jauge)
+  B.f[k] = had ? L0.map(l => l[0] === st ? [st, Math.floor(v)] : l) : L0.concat([[st, Math.floor(v)]]);
   B.f = normF(B.ids, B.f); saveB();
   const got = ((B.f[k] || []).find(l => l[0] === st) || [])[1] || 0;
   afterFM(ch);
   status(got ? `${esc(fmLab(it, [st, got]))} sur <b>${esc(it[1])}</b>${got < Math.floor(v) ? ` (ramené à +${n0(got)} : limite de poids)` : ''}.${from ? ` Retiré de ${esc(from)}.` : ''}${exoMoves(out, k)}`
     : `${esc(TLAB[st] || FR[st])} ne tient pas sur <b>${esc(it[1])}</b> : limite de poids.`);
 }
-function fmSet(st, v) {
+/* − / + d'une ligne : à 0, la ligne part */
+function fmStep(st, dlt) {
   const c = fmCtx();
   if (!c) return;
-  const L = B.f[c.k] || [], l = L.find(x => x[0] === st);
-  if (!l) return;
-  if (!(+v >= 1)) { paintFM(); return; }
-  l[1] = Math.floor(+v); B.f = normF(B.ids, B.f); saveB();
-  const got = ((B.f[c.k] || []).find(x => x[0] === st) || [])[1] || 0;
-  afterFM(false);
-  status(`${esc(fmLab(c.it, [st, got]))} sur <b>${esc(c.it[1])}</b>${got < Math.floor(+v) ? ` (ramené à +${n0(got)} : limite de poids)` : ''}.`);
+  const v = (((c.L.find(l => l[0] === st) || [])[1]) || 0) + dlt;
+  if (v < 1) fmDel(st); else fmAdd(st, v);
+}
+/* « Max » : la ligne monte autant que le poids et le budget le permettent */
+function fmMax(st) {
+  const c = fmCtx();
+  if (!c) return;
+  const v = ((c.L.find(l => l[0] === st) || [])[1]) || 0, mx = c.max(st, v);
+  if (mx > v) fmAdd(st, mx);
+}
+/* valeur tapée dans une ligne */
+function fmInput(st, raw) {
+  const c = fmCtx();
+  if (!c) return;
+  const v = Math.floor(+raw), has = c.L.some(l => l[0] === st);
+  if (!(v >= 1)) { if (has) fmDel(st); else paintFM(); return; }
+  fmAdd(st, v);
 }
 function fmDel(st) {
   const c = fmCtx();
@@ -2639,7 +2747,7 @@ function status(msg) {
 }
 function getWorker() {
   if (worker) return worker;
-  try { worker = new Worker('solver-v77.js'); } catch (e) { worker = null; return null; }
+  try { worker = new Worker('solver-v78.js'); } catch (e) { worker = null; return null; }
   worker.onmessage = onWorker;
   worker.onerror = ev => { ev.preventDefault(); worker = null; if (running) finishGen({ error: 'Le moteur de calcul n’a pas pu démarrer dans ce navigateur.' }); };
   return worker;
@@ -2828,19 +2936,26 @@ $('#build').addEventListener('click', e => {
 $('#build').addEventListener('change', e => { const s = e.target.closest('[data-btier]'); if (s) setBTier(s.dataset.btier, s.value); });
 $('#fmdlg').addEventListener('click', e => {
   if (e.target === e.currentTarget) { e.currentTarget.close(); return; }   // clic sur le fond
-  const c = e.target.closest('[data-fmx],[data-fmadd],[data-fmok],[data-fmdel]');
+  const c = e.target.closest('[data-fmx],[data-fmadd],[data-fmok],[data-fmdel],[data-fminc],[data-fmdec],[data-fmmax]');
   if (!c || c.disabled) return;
   const d = c.dataset;
   if (c.hasAttribute('data-fmx')) $('#fmdlg').close();
   else if (d.fmadd) fmAdd(d.fmadd, 1);
   else if (d.fmdel) fmDel(d.fmdel);
+  else if (d.fminc) fmStep(d.fminc, 1);
+  else if (d.fmdec) fmStep(d.fmdec, -1);
+  else if (d.fmmax) fmMax(d.fmmax);
   else fmAdd($('#fmst').value, +$('#fmval').value);
 });
 $('#fmdlg').addEventListener('change', e => {
   if (e.target.id === 'fmst') fmHint();
-  else if (e.target.dataset && e.target.dataset.fmv) fmSet(e.target.dataset.fmv, e.target.value);
+  else if (e.target.dataset && e.target.dataset.fmv) fmInput(e.target.dataset.fmv, e.target.value);
 });
-$('#fmdlg').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'fmval') { e.preventDefault(); fmAdd($('#fmst').value, +e.target.value); } });
+$('#fmdlg').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'fmval') { e.preventDefault(); fmAdd($('#fmst').value, +e.target.value); }
+  else if (e.target.dataset && e.target.dataset.fmv) { e.preventDefault(); fmInput(e.target.dataset.fmv, e.target.value); }
+});
 $('#build').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'bkname') { e.preventDefault(); keepBuild(); } });
 $('#pickdlg').addEventListener('input', e => { if (e.target.id === 'pkq') { pickQ = e.target.value; paintPick(); } });
 $('#pickdlg').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pkq') { e.preventDefault(); const f = $('#pkl [data-pkid]'); if (f) placeItem(+f.dataset.pkid); } });
@@ -2904,7 +3019,7 @@ paintProfiles();
 paintControls();
 renderTable();
 status();
-fetch('data.json?v=v77').then(r => r.json()).then(d => {
+fetch('data.json?v=v78').then(r => r.json()).then(d => {
   E = new A(d);
   /* anciens multiplicateurs mesurés que la formule redonne maintenant (Anneau Poli, Bottes Grunob) : inutiles */
   let mig = false;
