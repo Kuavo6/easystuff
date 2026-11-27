@@ -1,5 +1,5 @@
 /* Worker du Stuffer Aléa : charge HiGHS (WebAssembly) et les données, puis calcule les stuffs. */
-importScripts('engine-v76.js', 'highs.js');
+importScripts('engine-v77.js', 'highs.js');
 var highsP = null, engine = null, curTag = null;   // tag : calcul de la page ('gen' : « Générer » de Mon stuff)
 
 function loadHighs() {
@@ -12,7 +12,7 @@ function loadHighs() {
 }
 function loadData() {
   if (engine) return Promise.resolve(engine);
-  return fetch('data.json?v=v76').then(function (r) { return r.json(); }).then(function (d) { engine = new AleaEngine(d); return engine; });
+  return fetch('data.json?v=v77').then(function (r) { return r.json(); }).then(function (d) { engine = new AleaEngine(d); return engine; });
 }
 
 onmessage = function (e) {
