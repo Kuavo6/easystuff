@@ -294,20 +294,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fm-xc.on small{color:var(--acc)}
 .fm-xc:disabled{opacity:.42;cursor:not-allowed}
 .fm-ls{display:grid;gap:6px}
-.fm-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.fm-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .fm-row.on{border-color:var(--acc2);background:#0F1C27}
 .fm-row.off{opacity:.55}
-.fm-sn{display:block;font-weight:700;line-height:1.2}
+.fm-sn{display:block;font-weight:700;font-size:15.5px;line-height:1.2}
 .fm-row small{display:block;margin-top:1px;color:var(--mut);font-size:12.5px;line-height:1.25}
-.fm-row.on small b{color:var(--acc)}
+.fm-row.on small b{color:var(--acc)}.fm-row small .nw{white-space:nowrap}
 .fm-st{display:flex;align-items:center;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--bg)}
-.fm-st button{width:34px;min-height:36px;border:0;background:transparent;color:var(--ink);font:800 19px/1 "Nunito Sans",sans-serif;cursor:pointer}
+.fm-st button{width:31px;min-height:36px;border:0;background:transparent;color:var(--ink);font:800 19px/1 "Nunito Sans",sans-serif;cursor:pointer}
 .fm-st button:hover:not(:disabled){background:var(--panel2)}
 .fm-st button:disabled{color:var(--line2);cursor:default}
-.fm-st .fm-v{width:3.4em;min-height:36px;box-sizing:border-box;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font-size:16px;text-align:center;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
+.fm-st .fm-v{width:2.9em;min-height:36px;box-sizing:border-box;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font-size:16px;text-align:center;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
 .fm-st .fm-v::-webkit-inner-spin-button,.fm-st .fm-v::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .fm-mx,.fm-del{min-height:36px;border:1px solid var(--line2);border-radius:9px;background:transparent;color:var(--mut);font:800 13px/1 "Nunito Sans",sans-serif;cursor:pointer}
-.fm-mx{padding:0 9px}.fm-del{min-width:36px;font-size:16px}
+.fm-mx{padding:0 8px}.fm-del{min-width:36px;font-size:16px}
 .fm-mx:hover:not(:disabled),.fm-del:hover{color:var(--ink);border-color:var(--acc2)}
 .fm-mx:disabled{opacity:.35;cursor:default}
 .fm-none{margin:0;color:var(--mut)}
@@ -320,7 +320,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fm-add input{width:6em;min-height:42px;font-size:16px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px}
 .fm-ft{position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}
 .fm-ft .btn{min-width:8em}
-@media(max-width:380px){.fm-b{padding:12px 10px}.fm-row{gap:6px;padding:6px}.fm-st button{width:30px}.fm-st .fm-v{width:2.9em}.fm-mx{padding:0 7px}}
+@media(max-width:380px){.fm-b{padding:12px 10px}.fm-row{gap:5px;padding:6px}.fm-st button{width:28px}.fm-st .fm-v{width:2.7em}.fm-mx{padding:0 6px}}
 /* tuile : exos et overs en pastilles à icône */
 .fml.on{display:flex;flex-wrap:wrap;gap:3px 9px}
 .fmc{display:inline-flex;align-items:center;gap:3px;color:var(--ink);font-weight:800}
@@ -2393,7 +2393,7 @@ function paintFM() {
   if (!c) { if (dl.open) dl.close(); return; }
   const { k, it, L, used, M, max, why } = c, left = FM_BUDGET - used, es = fmEs(), slot = ORDER[k];
   const sc = dl.scrollTop, was = sel => { const d = dl.querySelector(sel); return !!(d && d.open); };
-  const m = E.mult(it, es), tier = E.tierOf(it, es), lab = st => esc(TLAB[st] || FR[st]);
+  const m = E.mult(it, es), tier = E.tierOf(it, es), lab = st => esc(FR[st] || TLAB[st]).replace(/^% /, '%\u00a0');   // libellés courts (Do Feu, % Rés Terre) ; « % » reste collé au mot suivant
   const lv = m !== 1 ? `Niv ${it[5]} → 200 ×${nm(m)}` : `Niv ${it[5]}`;
   /* jauge : une part par ligne, à la couleur de sa stat */
   const seg = L.map(([st, v]) => { const w = v * fmW(st); return `<i style="width:${Math.min(100, w / FM_BUDGET * 100)}%;background:${icCol(st)}" title="${esc(fmLab(it, [st, v]))} : poids ${n2(w)}"></i>`; }).join('');
@@ -2408,8 +2408,9 @@ function paintFM() {
   /* une ligne : over d'une stat de la pièce ou exo d'une autre stat, avec − valeur + */
   const row = (st, over) => {
     const v = ((L.find(l => l[0] === st) || [])[1]) || 0, w = v ? '' : why(st), mx = v ? max(st, v) : w ? 0 : max(st, 0);
-    const sub = over ? (v ? `${n0(M(st))} → <b>${n0(M(st) + v)}</b> · poids ${n2(v * fmW(st))}` : `jet max ${n0(M(st))}${w ? ` · ${esc(FM_SHORT[w] || w)}` : ''}`)
-      : `exo <b>+${n0(v)}</b> · poids ${n2(v * fmW(st))}`;
+    const pw = `<span class="nw">· poids ${n2(v * fmW(st))}</span>`;   // « poids N » ne se coupe pas
+    const sub = over ? (v ? `${n0(M(st))} → <b>${n0(M(st) + v)}</b> ${pw}` : `jet max ${n0(M(st))}${w ? ` · ${esc(FM_SHORT[w] || w)}` : ''}`)
+      : `exo <b>+${n0(v)}</b> ${pw}`;
     const step = `<span class="fm-st"><button type="button" data-fmdec="${st}" aria-label="${lab(st)} : un de moins"${v ? '' : ' disabled'}>−</button>`
       + `<input type="number" class="fm-v" data-fmv="${st}" inputmode="numeric" min="0" max="${Math.max(v, mx)}" step="1" value="${v || ''}" placeholder="0" aria-label="${over ? 'Over' : 'Exo'} ${lab(st)}"${v || mx ? '' : ' disabled'}>`
       + `<button type="button" data-fminc="${st}" aria-label="${lab(st)} : un de plus"${mx > v ? '' : ' disabled'}>+</button></span>`;
