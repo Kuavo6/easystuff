@@ -738,7 +738,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
 <div class="runbar"><div class="in"><div class="st" id="status"></div><button type="button" class="btn ghost" id="stop" hidden>Arrêter</button><button type="button" class="go" id="go" title="Garde les pièces gardées (cadenas fermé) et choisit les autres pour ton objectif">Générer</button></div></div>
 
 <script type="application/json" id="example">{"example":true,"ui":{"v":1,"elems":["Feu"],"ratio":2,"portee":"distance","level":200,"minItemLevel":1,"apogee":true,"tier":0,"exo":{"AP":true,"MP":true,"Range":false},"base":{"AP":7,"MP":3},"equiv":{"pow":true,"dmg":true,"crit":false},"weights":{"Intelligence":1,"Fire Damage":2,"% Spell Damage":15,"% Ranged Damage":15},"mins":{},"caps":{"AP":12,"MP":6,"Range":4,"% Neutral Resistance":30,"% Earth Resistance":30,"% Fire Resistance":30,"% Water Resistance":30,"% Air Resistance":30},"items":{},"nResults":3,"diff":2,"timeLimit":30,"pet":true,"dropOnly":false,"parcho":{}},"results":[{"ids":[11563,32121,21224,19608,22192,22190,18002,22191,224,7520],"optimal":true,"status":"Optimal","score":81169,"wscore":1169,"ms":7126},{"ids":[15746,22189,15699,15187,22192,15186,15747,22191,224,8154],"optimal":true,"status":"Optimal","score":81134,"wscore":1134,"ms":11477},{"ids":[14065,22189,14130,9455,22192,8287,14064,22191,180,11971],"optimal":true,"status":"Optimal","score":81126,"wscore":1126,"ms":15138}],"pool":1814,"ms":33768}</script>
-<script src="engine-v79.js"></script>
+<script src="engine-v80.js"></script>
 <script>
 {
 const A = window.AleaEngine;
@@ -1122,7 +1122,7 @@ let bilanP = null;
 function loadBilan() {
   if (self.Bilan && self.BILAN_DATA) return Promise.resolve(self.Bilan);
   return bilanP || (bilanP = new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'bilan-v79.js';
+    const sc = document.createElement('script'); sc.src = 'bilan-v80.js';
     sc.onload = () => self.Bilan ? res(self.Bilan) : rej(new Error('bilan'));
     sc.onerror = () => { bilanP = null; rej(new Error('bilan')); };
     document.head.appendChild(sc);
@@ -1876,7 +1876,7 @@ let DET = null, dlgIdx = 0;
 function loadDetails() { return DET || (DET = fetch('details.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))); }
 /* obtention sur Aléa (recettes, drops, coffres), lue dans les données du client : chargée à la demande */
 let OBT = null;
-function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v79').then(r => r.ok ? r.json() : null).catch(() => null)); }
+function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v80').then(r => r.ok ? r.json() : null).catch(() => null)); }
 const pc = x => String(x).replace('.', ',') + '\u00a0%';
 function obtSec(it, ob) {
   if (!ob) return '';
@@ -2785,7 +2785,7 @@ function status(msg) {
 }
 function getWorker() {
   if (worker) return worker;
-  try { worker = new Worker('solver-v79.js'); } catch (e) { worker = null; return null; }
+  try { worker = new Worker('solver-v80.js'); } catch (e) { worker = null; return null; }
   worker.onmessage = onWorker;
   worker.onerror = ev => { ev.preventDefault(); worker = null; if (running) finishGen({ error: 'Le moteur de calcul n’a pas pu démarrer dans ce navigateur.' }); };
   return worker;
@@ -3079,7 +3079,7 @@ function acctDirty() {
 }
 function sbLoad() {
   if (SBP) return SBP;
-  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v79'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
+  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v80'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
     .then(() => (SB = window.supabase.createClient(SUPA.url, SUPA.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'easystuff-auth' } })));
   SBP.catch(() => { SBP = null; });
   return SBP;
@@ -3286,7 +3286,7 @@ paintControls();
 renderTable();
 status();
 if (ACC_ON) { if (ACC && ACC.uid) acctState('sync'); else paintAcct(); }
-fetch('data.json?v=v79').then(r => r.json()).then(d => {
+fetch('data.json?v=v80').then(r => r.json()).then(d => {
   E = new A(d);
   /* anciens multiplicateurs mesurés que la formule redonne maintenant (Anneau Poli, Bottes Grunob) : inutiles */
   let mig = false;
