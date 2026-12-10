@@ -683,7 +683,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
       <li><b>Obtenu</b> : ce que donne le stuff affiché (équipement, panoplies, exos, et les cartes et parchemins de ton perso), c'est la valeur comparée à ta cible. En vert, la cible est atteinte ; en orange, pas encore. Ton objectif replié montre la même chose en pastilles. La fenêtre Caractéristiques ajoute en plus les bases du jeu (PV, invocation). L'Initiative compte tes caractéristiques, comme en jeu. La Prospection est celle d'Aléa, comme en jeu : 100 + 5 × √Puissance d'Aléa (arrondi) + celle des objets, cartes et overs ; « Générer » vise ta cible sur ce total.</li>
       <li><b>Plafonds d'Aléa</b> : 50 % de résistance par élément, 16 PA, 8 PM et 9 PO une fois le stuff équipé (cartes comprises). Au-delà rien ne compte : une cible plus haute est ramenée au plafond, et un poids ne rapporte plus rien. Obtenu affiche la valeur plafonnée, la valeur brute est dans l'infobulle.</li>
       <li><b>Équivalences</b> (Règles du calcul) : la Puissance s'ajoute à chaque carac, et les Dommages à chaque dommage élémentaire, pour les cibles et les poids. Une cible de 1 000 Intelligence compte donc aussi ta Puissance. Si tu règles aussi la ligne Puissance ou Dommages, ce réglage compte en plus.</li>
-      <li><b>Règles Aléa</b> (Apogée et Résonance) : un objet passé niveau 200 prend un multiplicateur de 752 ÷ (3,95 × niveau − 38), arrondi au millième (niveau 20 pour tout objet en dessous), sans dépasser la puissance max de son type. Seules les caractéristiques, la Vitalité, la Sagesse, l'Initiative, la Prospection, les dommages fixes, les soins, les résistances fixes, le tacle, la fuite, les retraits et esquives PA/PM montent, chacune jusqu'à son plafond (150 en Force, Intelligence, Chance et Agilité, Vitalité 500, Sagesse 60, Dommages 15…) et jamais sous sa valeur de base. La Résonance multiplie ensuite ces stats, les pods et les % de dommages et de résistance mêlée, distance et sorts, mais pas les % Dommages d'armes ni les % de résistance élémentaire. Règles lues dans le code du client Aléa.</li>
+      <li><b>Règles Aléa</b> (Apogée et Résonance) : un objet passé niveau 200 prend un multiplicateur de 752 ÷ (3,95 × niveau − 38), arrondi au millième (niveau 20 pour tout objet en dessous), sans dépasser la puissance max de son type. Seules les caractéristiques, la Vitalité, la Sagesse, l'Initiative, la Prospection, les dommages fixes, les soins, les résistances fixes, le tacle, la fuite, les retraits et esquives PA/PM montent, chacune jusqu'à son plafond (150 en Force, Intelligence, Chance et Agilité, Vitalité 500, Sagesse 60, Dommages 15…) et jamais sous sa valeur de base. La Résonance multiplie ensuite ces stats, les pods et les % de dommages et de résistance mêlée, distance et sorts, mais pas les % Dommages d'armes ni les % de résistance élémentaire. Bonus de panoplie : quand toutes les pièces portées d'une panoplie sont passées niveau 200, ses bonus sont multipliés par le plus bas de leurs multiplicateurs, chaque stat jusqu'à un plafond qui dépend du nombre d'objets (200 en caractéristiques à 4 objets et plus, Vitalité 500…) ; PA, PM, PO et % ne bougent pas, et la Résonance ne compte pas. Règles lues dans le code du client Aléa.</li>
       <li><b>Drop seulement</b> (Règles du calcul) : le calcul ne prend que des pièces qu'un monstre ou un boss lâche sur Aléa, sans les pièces seulement craftables. Une pièce gardée de Ton stuff reste ; les familiers dépendent de « Avec familier ».</li>
       <li><b>Drop de boss seulement</b> (Règles du calcul) : seulement des pièces qu'un boss de donjon lâche. En Tourment avec la case « Niveau 200 », le boss les donne déjà au niveau 200 et avec leur Résonance : pas de Cristal d'Apogée à prévoir. Règle la Résonance sur ton Tourment (I Éveillé, II Résonant, III Ascendant, IV et V Légendaire). Une pièce gardée de Ton stuff reste ; les familiers suivent « Avec familier ». Les limites de niveau du butin classique (Bouftou Royal, Kardorim, Gelano…) ne comptent pas en Tourment.</li></ul><h4 class="hh">3 · Ton stuff</h4><ul class="legend"><li><b>Ton stuff et Générer</b> : tes pièces emplacement par emplacement, comme sur DofusBook. Touche une case vide pour choisir une pièce, ou une pièce puis « Changer » dans sa fiche : la liste classe d'abord les <b>meilleures pour ton stuff</b> (même score que le calcul, avec ce que chacune change) ; « Par niveau » pour l'ordre habituel. Chaque pièce est <b>gardée</b> (cadenas fermé) ou <b>libre</b> : une pièce que tu choisis est gardée, une pièce trouvée par le calcul est libre ; touche le cadenas pour changer. <b>Générer</b> (en bas) garde les pièces gardées, leurs exos et leurs overs, et choisit les autres au mieux pour tes cibles, tes poids et tes règles ; Annuler remet Ton stuff comme avant. Pour une autre proposition : « Exclure » sur la pièce que tu ne veux pas (ou dans sa fiche) la retire de Ton stuff et « Générer » ne la proposera plus, puis Générer. Annuler juste après la remet ; plus tard, « Pièces exclues ». Après avoir posé une pièce d'une panoplie, « Toute la panoplie » met les autres d'un coup, gardées, avec Annuler. La croix retire seulement la pièce : « Générer » peut la reproposer. Les stats, la colonne Obtenu et la fenêtre Caractéristiques suivent en direct, avec ton perso (cartes, parchemins, niveau). Sur chaque pièce : sa Résonance, et ses <b>exos et overs</b> de n'importe quelle stat (« Exo / over ») avec les règles de poids d'Aléa : une ligne ne dépasse pas 101 de poids, over et exos d'une pièce partagent 101, et un seul PA, PM et PO exotiques comptent. Ils s'ajoutent à la pièce telle qu'elle est (Apogée, Résonance). « Vider » retire toutes les pièces (avec Annuler). Chaque perso a son propre stuff.</li>
       <li><b>Partager un stuff</b> (sous Ton stuff, « Copier le lien ») : le lien l'ouvre en aperçu chez un autre joueur, avec tes réglages, sans toucher aux siens ; il peut le mettre dans son stuff ou le garder dans un nouveau perso. « En texte » le copie pour Discord. Si le lien n'ouvre rien, colle-le dans « Ouvrir un stuff partagé », en haut de Ton stuff.</li>
@@ -738,7 +738,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
 <div class="runbar"><div class="in"><div class="st" id="status"></div><button type="button" class="btn ghost" id="stop" hidden>Arrêter</button><button type="button" class="go" id="go" title="Garde les pièces gardées (cadenas fermé) et choisit les autres pour ton objectif">Générer</button></div></div>
 
 <script type="application/json" id="example">{"example":true,"ui":{"v":1,"elems":["Feu"],"ratio":2,"portee":"distance","level":200,"minItemLevel":1,"apogee":true,"tier":0,"exo":{"AP":true,"MP":true,"Range":false},"base":{"AP":7,"MP":3},"equiv":{"pow":true,"dmg":true,"crit":false},"weights":{"Intelligence":1,"Fire Damage":2,"% Spell Damage":15,"% Ranged Damage":15},"mins":{},"caps":{"AP":12,"MP":6,"Range":4,"% Neutral Resistance":30,"% Earth Resistance":30,"% Fire Resistance":30,"% Water Resistance":30,"% Air Resistance":30},"items":{},"nResults":3,"diff":2,"timeLimit":30,"pet":true,"dropOnly":false,"parcho":{}},"results":[{"ids":[11563,32121,21224,19608,22192,22190,18002,22191,224,7520],"optimal":true,"status":"Optimal","score":81169,"wscore":1169,"ms":7126},{"ids":[15746,22189,15699,15187,22192,15186,15747,22191,224,8154],"optimal":true,"status":"Optimal","score":81134,"wscore":1134,"ms":11477},{"ids":[14065,22189,14130,9455,22192,8287,14064,22191,180,11971],"optimal":true,"status":"Optimal","score":81126,"wscore":1126,"ms":15138}],"pool":1814,"ms":33768}</script>
-<script src="engine-v80.js"></script>
+<script src="engine-v81.js"></script>
 <script>
 {
 const A = window.AleaEngine;
@@ -1122,7 +1122,7 @@ let bilanP = null;
 function loadBilan() {
   if (self.Bilan && self.BILAN_DATA) return Promise.resolve(self.Bilan);
   return bilanP || (bilanP = new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'bilan-v80.js';
+    const sc = document.createElement('script'); sc.src = 'bilan-v81.js';
     sc.onload = () => self.Bilan ? res(self.Bilan) : rej(new Error('bilan'));
     sc.onerror = () => { bilanP = null; rej(new Error('bilan')); };
     document.head.appendChild(sc);
@@ -1876,7 +1876,7 @@ let DET = null, dlgIdx = 0;
 function loadDetails() { return DET || (DET = fetch('details.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))); }
 /* obtention sur Aléa (recettes, drops, coffres), lue dans les données du client : chargée à la demande */
 let OBT = null;
-function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v80').then(r => r.ok ? r.json() : null).catch(() => null)); }
+function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v81').then(r => r.ok ? r.json() : null).catch(() => null)); }
 const pc = x => String(x).replace('.', ',') + '\u00a0%';
 function obtSec(it, ob) {
   if (!ob) return '';
@@ -1940,12 +1940,13 @@ function itemSheet(V, idx, det, ob) {
     tier ? 'Résonance : ' + A.TIER_NAMES[tier].replace(' ×', ' (×') + ')' : 'Sans Résonance'];
   const ex = fl || (V.r && V.r.f) ? null : exoOf(V).find(p => p[1][0] === it[0]);
   if (ex) stat.push(V.r && V.r.x ? `Exo ${ex[0]} sur cette pièce` : `Exo ${ex[0]} conseillé sur cette pièce`);
-  const set = it[6] && E.data.sets[it[6]], n = set ? V.items.filter(x => x[6] === it[6]).length : 0;
+  const set = it[6] && E.data.sets[it[6]], sp = set ? V.items.filter(x => x[6] === it[6]) : [], n = sp.length;
   let pano = '';
   if (set) {
-    const bv = E.setBonus(it[6], n), bl = [];
-    for (let i = 0; i < bv.length; i++) if (bv[i]) bl.push(`<div class="ef">${ic(E.S[i])}<span><b>${fv(E.S[i], bv[i])}</b> ${esc(ilab(E.S[i]))}</span></div>`);
-    pano = `<div class="isec"><h3>Panoplie · ${n} objet${n > 1 ? 's' : ''} dans ce stuff</h3>${bl.join('') || '<p class="inote0">Pas de bonus à ce nombre d’objets.</p>'}</div>`;
+    const sm = E.setMult(sp, V.es), bv = E.setBonus(it[6], n, sm), b0 = sm > 1000 ? E.setBonus(it[6], n) : bv, bl = [];
+    for (let i = 0; i < bv.length; i++) if (bv[i]) bl.push(`<div class="ef">${ic(E.S[i])}<span><b>${fv(E.S[i], bv[i])}</b> ${esc(ilab(E.S[i]))}${bv[i] !== b0[i] ? ` <i>(${fv(E.S[i], b0[i])} normal)</i>` : ''}</span></div>`);
+    const lv2 = sm > 1000 && bl.length ? `<p class="inote0">Bonus niveau 200 ×${nm(sm / 1000)} : toutes ses pièces de ce stuff sont passées au niveau 200, et la plus basse donne le multiplicateur (avec un plafond par stat).</p>` : '';
+    pano = `<div class="isec"><h3>Panoplie · ${n} objet${n > 1 ? 's' : ''} dans ce stuff</h3>${lv2}${bl.join('') || '<p class="inote0">Pas de bonus à ce nombre d’objets.</p>'}</div>`;
   }
   return `<div class="aw-h"><span class="aw-t"><svg aria-hidden="true" class="slic"><use href="#i-${slot}"/></svg><h2 id="idlg-t">${esc(it[1])}</h2></span><button type="button" class="aw-x" data-dlg="close" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div class="isec ihd">${esc(it[3])} · Niveau <b>${m !== 1 || it[5] >= 200 ? 200 : it[5]}</b>${set ? `<div class="iset">${esc(set[0])}</div>` : ''}</div>
@@ -2071,12 +2072,12 @@ function setsCard(V) {
   const cnt = {};
   V.items.forEach(it => { if (it[6] && E.data.sets[it[6]]) cnt[it[6]] = (cnt[it[6]] || 0) + 1; });
   const rows = Object.keys(cnt).filter(sid => cnt[sid] >= 2).sort((a, b) => cnt[b] - cnt[a] || E.data.sets[a][0].localeCompare(E.data.sets[b][0], 'fr')).map(sid => {
-    const n = cnt[sid], set = E.data.sets[sid], b = E.setBonus(sid, n);
+    const n = cnt[sid], set = E.data.sets[sid], sm = E.setMult(V.items.filter(x => x[6] === +sid), V.es), b = E.setBonus(sid, n, sm);
     const nx = Object.keys(set[1]).map(Number).filter(k => k > n).sort((x, y) => x - y)[0];
-    const d = nx ? Array.from(E.setBonus(sid, nx)).map((v, i) => v - b[i]) : [];
-    return `<li><span style="color:${setColor(+sid)}" aria-hidden="true">●</span> <b>${esc(set[0])}</b> ×${n}<div class="sbn">${bonusTxt(b) || 'Pas encore de bonus'}</div>${d.some(Boolean) ? `<div class="note sbn">À ${nx} pièces : ${bonusTxt(d, true)}</div>` : ''}</li>`;
+    const d = nx ? Array.from(E.setBonus(sid, nx, sm)).map((v, i) => v - b[i]) : [];
+    return `<li><span style="color:${setColor(+sid)}" aria-hidden="true">●</span> <b>${esc(set[0])}</b> ×${n}${sm > 1000 ? ` <span class="note">· niveau 200 ×${nm(sm / 1000)}</span>` : ''}<div class="sbn">${bonusTxt(b) || 'Pas encore de bonus'}</div>${d.some(Boolean) ? `<div class="note sbn">À ${nx} pièces${sm > 1000 ? ' (au niveau 200, multiplicateur au moins égal)' : ''} : ${bonusTxt(d, true)}</div>` : ''}</li>`;
   });
-  return rows.length ? `<div class="card"><h3>Bonus de panoplie</h3><ul class="sets">${rows.join('')}</ul><p class="note">Déjà comptés dans tes stats. Jamais multipliés par l'Apogée ni la Résonance.</p></div>` : '';
+  return rows.length ? `<div class="card"><h3>Bonus de panoplie</h3><ul class="sets">${rows.join('')}</ul><p class="note">Déjà comptés dans tes stats. Quand toutes les pièces portées d’une panoplie sont passées au niveau 200, ses bonus sont multipliés par le plus bas de leurs multiplicateurs, avec un plafond par stat ; PA, PM, PO et % ne bougent pas. Jamais par la Résonance.</p></div>` : '';
 }
 const exoCard = (exo, fixed) => exo.length ? `<div class="card"><h3>${fixed ? 'Exos de ce stuff' : 'Où mettre les exos'}</h3><ul>${exo.map(([lab, it, alt]) => `<li><b>${lab}</b> : ${esc(it[1])}${alt.length ? ` <span class="note">(ou ${alt.map(a => esc(a[1])).join(', ')})</span>` : ''}</li>`).join('')}</ul>${fixed ? '' : `<p class="note">Pièce sans ${'PA, PM ou PO'} naturel, la moins chère d'abord.</p>`}</div>` : '';
 const fmCard = V => {
@@ -2785,7 +2786,7 @@ function status(msg) {
 }
 function getWorker() {
   if (worker) return worker;
-  try { worker = new Worker('solver-v80.js'); } catch (e) { worker = null; return null; }
+  try { worker = new Worker('solver-v81.js'); } catch (e) { worker = null; return null; }
   worker.onmessage = onWorker;
   worker.onerror = ev => { ev.preventDefault(); worker = null; if (running) finishGen({ error: 'Le moteur de calcul n’a pas pu démarrer dans ce navigateur.' }); };
   return worker;
@@ -3079,7 +3080,7 @@ function acctDirty() {
 }
 function sbLoad() {
   if (SBP) return SBP;
-  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v80'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
+  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
     .then(() => (SB = window.supabase.createClient(SUPA.url, SUPA.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'easystuff-auth' } })));
   SBP.catch(() => { SBP = null; });
   return SBP;
@@ -3286,7 +3287,7 @@ paintControls();
 renderTable();
 status();
 if (ACC_ON) { if (ACC && ACC.uid) acctState('sync'); else paintAcct(); }
-fetch('data.json?v=v80').then(r => r.json()).then(d => {
+fetch('data.json?v=v81').then(r => r.json()).then(d => {
   E = new A(d);
   /* anciens multiplicateurs mesurés que la formule redonne maintenant (Anneau Poli, Bottes Grunob) : inutiles */
   let mig = false;

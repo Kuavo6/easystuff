@@ -21,6 +21,23 @@
   var TYPE_POW = { 'Amulette': 892.5, 'Anneau': 687, 'Ceinture': 910, 'Bottes': 871.5, 'Coiffe': 1040, 'Cape': 970,
     'Bouclier': 652.5, 'Arc': 845, 'Baguette': 832.5, 'Bâton': 792.5, 'Dague': 799.5, 'Épée': 1435, 'Marteau': 1335,
     'Pelle': 769.5, 'Hache': 795, 'Faux': 900, 'Lance': 907 };
+  /* Bonus de panoplie des pièces passées au niveau 200 (code du client Alea, relu le 10/12/2026 ; déjà présent le 30/11).
+     Si toutes les pièces portées d'une panoplie sont passées au niveau 200 (Cristal d'Apogée, case « Niveau 200 » des
+     Tourments), chaque bonus positif est multiplié par le plus bas de leurs multiplicateurs, en millièmes, arrondi vers le
+     bas, jamais sous sa valeur de base, et plafonné pour sa stat selon le nombre d'objets : SET_CAP[stat][min(n, 6) − 1].
+     Une seule pièce portée restée à son niveau (ou déjà niveau 200) : bonus normaux. Stats absentes de la table (PA, PM,
+     PO, critique, pourcentages) et malus : inchangés. La Résonance ne compte pas. Vérifié sur la capture de Karl (09/12/2026) :
+     Rat Blanc à 5 objets, multiplicateur 1 916 (Rapière, niveau 109), Chance et Intelligence 30 → 57, Fuite et Retrait PA 5 → 9. */
+  var SET_CAP = {
+    'Damage': [0, 25, 25, 25, 25, 25], 'Strength': [0, 100, 150, 200, 200, 200], 'Agility': [0, 100, 150, 200, 200, 200],
+    'Chance': [0, 100, 150, 200, 200, 200], 'Wisdom': [0, 30, 40, 50, 60, 60], 'Vitality': [0, 300, 500, 500, 500, 500],
+    'Intelligence': [0, 100, 150, 200, 200, 200], 'Power': [0, 120, 200, 200, 200, 200], 'AP Parry': [0, 35, 50, 50, 50, 50],
+    'MP Parry': [0, 35, 50, 50, 75, 100], 'Initiative': [0, 1500, 1500, 1500, 1500, 1500], 'Prospecting': [0, 30, 30, 30, 30, 30],
+    'Heals': [0, 80, 80, 80, 80, 80], 'Fire Resistance': [0, 20, 20, 20, 20, 20], 'AP Reduction': [0, 15, 30, 30, 30, 30],
+    'MP Reduction': [0, 20, 30, 30, 30, 30], 'Pushback Damage': [0, 30, 60, 60, 60, 60], 'Pushback Resistance': [0, 60, 60, 60, 60, 60],
+    'Critical Damage': [0, 30, 30, 30, 30, 30], 'Critical Resistance': [0, 35, 35, 35, 35, 35], 'Earth Damage': [0, 30, 50, 50, 50, 50],
+    'Fire Damage': [0, 30, 60, 60, 60, 60], 'Water Damage': [0, 30, 60, 60, 60, 60], 'Air Damage': [0, 30, 60, 60, 60, 60],
+    'Neutral Damage': [0, 45, 65, 200, 200, 200], 'Dodge': [0, 25, 40, 40, 40, 40], 'Lock': [0, 40, 40, 40, 40, 40] };
   /* Résonance : bonus multipliés (RESO_UP), malus divisés (RESO_DOWN). Ni PA, PM, PO, critique, invocations,
      % de résistance élémentaire, ni % Dommages d'armes. */
   var RESO_UP = ['Damage', 'Strength', 'Agility', 'Chance', 'Intelligence', 'Wisdom', 'Vitality', 'Power', 'pods', 'AP Parry',
@@ -75,6 +92,8 @@
     for (var gk in GAME_CAP) if (this.idx[gk] != null) this.gcap[this.idx[gk]] = GAME_CAP[gk];
     this.apoCap = new Float64Array(this.N).fill(-1);
     for (var ak in APO_CAP) if (this.idx[ak] != null) this.apoCap[this.idx[ak]] = APO_CAP[ak];
+    this.setCap = [];
+    for (var sk in SET_CAP) if (this.idx[sk] != null) this.setCap[this.idx[sk]] = SET_CAP[sk];
     this.resoUp = new Uint8Array(this.N); this.resoDown = new Uint8Array(this.N);
     RESO_UP.forEach(function (k) { if (this.idx[k] != null) this.resoUp[this.idx[k]] = 1; }, this);
     RESO_DOWN.forEach(function (k) { if (this.idx[k] != null) this.resoDown[this.idx[k]] = 1; }, this);
@@ -170,15 +189,34 @@
     for (var i = 0; i < f.length; i += 2) { var cap = this.apoCap[f[i]]; if (cap >= 0 && f[i + 1] > 0 && Math.floor(f[i + 1] * e / 1000) > cap) out.push(f[i]); }
     return out;
   };
-  Engine.prototype.setBonus = function (sid, k) {
+  /* Bonus d'une panoplie à k objets ; e : multiplicateur de ses pièces en millièmes (voir setMult), 1 000 ou absent : normal. */
+  Engine.prototype.setBonus = function (sid, k, e) {
     var set = this.data.sets[sid], out = new Float64Array(this.N);
     if (!set || k < 2) return out;
     var best = 0;
     for (var key in set[1]) { var n = +key; if (n <= k && n > best) best = n; }
     if (!best) return out;
     var f = set[1][best];
-    for (var i = 0; i < f.length; i += 2) out[f[i]] += f[i + 1];
+    for (var i = 0; i < f.length; i += 2) {
+      var st = f[i], v = f[i + 1], caps = this.setCap[st];
+      if (e > 1000 && v > 0 && caps) {
+        var c = caps[Math.min(best, caps.length) - 1];
+        if (c) v = Math.max(v, Math.min(Math.floor(v * e / 1000), c));
+      }
+      out[st] += v;
+    }
     return out;
+  };
+  /* Multiplicateur des bonus d'une panoplie (millièmes) : le plus bas de ses pièces portées, 1 000 dès qu'une n'est pas
+     passée au niveau 200 (client : pièces équipées de la panoplie, multiplicateur d'Apogée inscrit sur chacune). */
+  Engine.prototype.setMult = function (its, s) {
+    var m = Infinity;
+    for (var i = 0; i < its.length; i++) {
+      var e = Math.round(this.mult(its[i], s) * 1000);
+      if (e <= 1000) return 1000;
+      if (e < m) m = e;
+    }
+    return m === Infinity ? 1000 : m;
   };
 
   /* Équivalences du bloc Objectif : la Puissance compte dans chaque carac (Force, Intelligence, Chance, Agilité),
@@ -331,24 +369,60 @@
     // panoplies
     var bySet = {};
     pool.forEach(function (c, j) { if (P.sets[c.it[6]]) (bySet[c.it[6]] = bySet[c.it[6]] || []).push(j); });
+    /* Bonus multipliés au niveau 200. Pour chaque multiplicateur m des pièces candidates (croissants), une variable
+       v « au moins m » : x_j + v ≤ 1 pour chaque pièce de la panoplie en dessous de m, donc v vaut 0 ou 1 dès que les x
+       sont entiers ; puis, par palier k, un réel w ≤ y_k, la somme des w ≤ v, qui porte le gain du bonus entre le m
+       précédent et m. Le gain ne fait que monter avec m : le solveur prend donc le plus bas multiplicateur des pièces
+       choisies, comme le jeu. Pas de variable pour un m qui ne change rien à ce calcul (stats sans poids ni cible, plafond
+       déjà atteint) ni pour un palier k sans k pièces candidates à m ou plus. Mesuré le 10/12/2026 : ×1,2 à ×1,4 en temps. */
     Object.keys(bySet).forEach(function (sid) {
       var js = bySet[sid];
       if (js.length < 2) return;
       var one = [], link = [];
-      for (var k = 0; k <= js.length; k++) {
-        var y = 'y' + sid + '_' + k;
-        bins.push(y);
-        one.push(' + ' + y);
-        if (k) link.push(term(k, y));
-        var b0 = self.setBonus(sid, k), b = self.eff(b0, s), co = 0;
-        if (ppOn) { var qb = self.aleaLin(b0, s, true); if (qb) qterms.push(term(qb, y)); }
+      /* ce que rapporte le bonus au palier k et au multiplicateur e dans ce modèle : objectif, stats suivies, Puissance d'Aléa */
+      var part = function (k, e) {
+        var b0 = self.setBonus(sid, k, e), b = self.eff(b0, s), co = 0, ex = [];
         for (var st = 0; st < N; st++) {
           if (!b[st]) continue;
           if (pw[st]) co += pw[st] * b[st];
-          if (expr[st]) expr[st].push(term(b[st], y));
+          if (expr[st]) ex.push([st, b[st]]);
         }
-        if (co) obj.push(term(co, y));
+        return { co: co, ex: ex, qb: ppOn ? self.aleaLin(b0, s, true) : 0 };
+      };
+      var sig = function (p) { return num(p.co) + '|' + p.ex.join(';') + '|' + num(p.qb); };
+      var put = function (v, p, base) {     // termes de p (moins ceux de base) sur la variable v
+        var co = p.co - (base ? base.co : 0), qb = p.qb - (base ? base.qb : 0), bx = {};
+        if (base) base.ex.forEach(function (x) { bx[x[0]] = x[1]; });
+        if (qb) qterms.push(term(qb, v));
+        p.ex.forEach(function (x) { var dv = x[1] - (bx[x[0]] || 0); if (dv) expr[x[0]].push(term(dv, v)); });
+        if (co) obj.push(term(co, v));
+      };
+      var prev = [];
+      for (var k = 0; k <= js.length; k++) {
+        var y = 'y' + sid + '_' + k, p0 = part(k, 1000);
+        bins.push(y); one.push(' + ' + y);
+        if (k) link.push(term(k, y));
+        put(y, p0); prev[k] = p0;
       }
+      var ej = js.map(function (j) { return Math.round(self.mult(pool[j].it, s) * 1000); }), lastV = null;
+      ej.filter(function (e, q) { return e > 1000 && ej.indexOf(e) === q; }).sort(function (a, b) { return a - b; }).forEach(function (e, li) {
+        var v = 'v' + sid + 'm' + li, ws = [], wk = [], avail = ej.filter(function (x) { return x >= e; }).length;
+        for (var k = 2; k <= avail; k++) {     // il faut au moins k pièces candidates à m ou plus
+          var p1 = part(k, e);
+          if (sig(p1) === sig(prev[k])) continue;
+          var w = 'w' + sid + '_' + k + 'm' + li;
+          rows.push('q' + sid + '_' + k + 'm' + li + ': ' + w + ' - y' + sid + '_' + k + ' <= 0');
+          put(w, p1, prev[k]); prev[k] = p1; ws.push(w); wk.push(term(k, w));
+        }
+        if (!ws.length) return;      // v : réel ; x_j + v ≤ 1 pour chaque pièce sous m le rend entier dès que les x le sont
+        // inégalité valide qui resserre la relaxation : le gain au palier k demande k pièces choisies à m ou plus
+        rows.push('h' + sid + 'm' + li + ':' + wk.join('') + js.filter(function (j, q) { return ej[q] >= e; }).map(function (j) { return ' - x' + j; }).join('') + ' <= 0');
+        rows.push('r' + sid + 'm' + li + ':' + ws.map(function (w) { return ' + ' + w; }).join('') + ' - ' + v + ' <= 0');
+        if (lastV) rows.push('o' + sid + 'm' + li + ': ' + v + ' - ' + lastV + ' <= 0');
+        var low = js.filter(function (j, q) { return ej[q] < e; });
+        low.forEach(function (j) { rows.push('p' + sid + 'm' + li + '_' + j + ': x' + j + ' + ' + v + ' <= 1'); });
+        lastV = v;
+      });
       rows.push('p' + sid + 'a:' + one.join('') + ' = 1');
       rows.push('p' + sid + 'b:' + link.join('') + js.map(function (j) { return ' - x' + j; }).join('') + ' = 0');
     });
@@ -539,16 +613,16 @@
 
   /* Totaux d'un stuff (liste d'objets bruts) : base + exos + objets + panoplies. */
   Engine.prototype.totals = function (items, s) {
-    var self = this, t = this.baseVec(s), cnt = {}, sets = [];
+    var self = this, t = this.baseVec(s), by = {}, sets = [];
     items.forEach(function (it) {
       var v = self.itemStats(it, s);
       for (var i = 0; i < self.N; i++) t[i] += v[i];
-      if (it[6]) cnt[it[6]] = (cnt[it[6]] || 0) + 1;
+      if (it[6]) (by[it[6]] = by[it[6]] || []).push(it);
     });
-    Object.keys(cnt).forEach(function (sid) {
-      var b = self.setBonus(sid, cnt[sid]), has = false;
+    Object.keys(by).forEach(function (sid) {
+      var n = by[sid].length, m = self.setMult(by[sid], s), b = self.setBonus(sid, n, m), has = false;
       for (var i = 0; i < self.N; i++) if (b[i]) { t[i] += b[i]; has = true; }
-      if (has) sets.push({ id: +sid, name: self.data.sets[sid][0], n: cnt[sid] });
+      if (has) sets.push({ id: +sid, name: self.data.sets[sid][0], n: n, m: m });
     });
     return { t: t, sets: sets };
   };
@@ -780,6 +854,6 @@
     return p.then(function (b) { return JSON.parse(new TextDecoder().decode(b)); });
   };
 
-  Engine.presetWeights = presetWeights; Engine.defaults = defaults; Engine.isPet = isPet; Engine.PARCHO = PARCHO; Engine.PARCHO_VAL = PARCHO_VAL; Engine.ALEA_W = ALEA_W; Engine.XC_W = XC_W; Engine.CARD_W = CARD_W; Engine.APO_CAP = APO_CAP; Engine.TYPE_POW = TYPE_POW; Engine.GAME_CAP = GAME_CAP;
+  Engine.presetWeights = presetWeights; Engine.defaults = defaults; Engine.isPet = isPet; Engine.PARCHO = PARCHO; Engine.PARCHO_VAL = PARCHO_VAL; Engine.ALEA_W = ALEA_W; Engine.XC_W = XC_W; Engine.CARD_W = CARD_W; Engine.APO_CAP = APO_CAP; Engine.SET_CAP = SET_CAP; Engine.TYPE_POW = TYPE_POW; Engine.GAME_CAP = GAME_CAP;
   if (typeof module === 'object' && module.exports) module.exports = Engine; else root.AleaEngine = Engine;
 })(typeof self !== 'undefined' ? self : this);
