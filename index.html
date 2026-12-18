@@ -686,7 +686,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
       <li><b>Puissance d'Aléa</b> (fenêtre Caractéristiques, Comparaison) : le score du perso, différent de la stat Puissance. Guide du jeu : poids en forgemagie de tes caractéristiques permanentes (cartes, équipement, parchemins), et Prospection = 100 + 5 × √Puissance + Prospection de l'équipement. Ta Puissance sans équipement : tes cartes et tes parchemins. La page la calcule avec les cartes de Ton perso, puis y ajoute celle de ton stuff, comme le jeu (vérifié en jeu sur deux Bilans du run : 12 707 sans équipement, 22 193 équipé, 664 de Prospection à nu). Le Bilan du run affiche la Puissance avec ce que tu portes : lue sans équipement, tu peux la mettre dans Ton perso pour la valeur exacte du jeu. Elle compte aussi dans la colonne Obtenu et dans « Générer », par la Prospection.</li></ul><h4 class="hh">2 · Ton objectif</h4><ul class="legend"><li><b>Cible</b> : la valeur à atteindre, par exemple 12 PA, 30 % de résistance ou 5 000 en Vitalité. Le calcul atteint d'abord toutes les cibles qu'il peut, puis cherche le plus de points de poids. Si une cible est impossible, il s'en approche au maximum. Au-delà d'une cible, les points en plus ne comptent pas.</li>
       <li><b>Poids</b> : le nombre de points que rapporte chaque point de la stat. Le calcul garde le stuff qui fait le plus de points. Exemple : Intelligence 1 et Do Feu 2, donc 1 Do Feu vaut 2 Intelligence. Vide ou 0 : la stat ne compte pas. Avec une cible, laisse le poids vide : il sert seulement à dire quelle cible passe en premier si elles ne peuvent pas toutes être atteintes.</li>
       <li><b>Exo</b> (PA, PM, PO) : coche si tu comptes faire cet exo. Il ajoute 1 au total, et un seul de chaque compte. Dans Ton stuff, il va sur une pièce (« Exo / over » sur la case pour la choisir) ; le retirer de sa pièce le décoche ici aussi.</li>
-      <li><b>Obtenu</b> : ce que donne le stuff affiché (équipement, panoplies, exos, et les cartes et parchemins de ton perso), c'est la valeur comparée à ta cible. En vert, la cible est atteinte ; en orange, pas encore. Ton objectif replié montre la même chose en pastilles. La fenêtre Caractéristiques ajoute en plus les bases du jeu (PV, invocation) ; son bouton « Stuff seul » montre seulement ce que donne l'équipement (pièces, panoplies, exos et overs), sans tes cartes, tes parchemins ni les bases du jeu. L'Initiative compte tes caractéristiques, comme en jeu. La Prospection est celle d'Aléa, comme en jeu : 100 + 5 × √Puissance d'Aléa (arrondi) + celle des objets, cartes et overs ; « Générer » vise ta cible sur ce total.</li>
+      <li><b>Obtenu</b> : ce que donne le stuff affiché (équipement, panoplies, exos, et les cartes et parchemins de ton perso), c'est la valeur comparée à ta cible. En vert, la cible est atteinte ; en orange, pas encore. Ton objectif replié montre la même chose en pastilles. La fenêtre Caractéristiques ajoute en plus les bases du jeu (PV, invocation) ; son bouton « Stuff seul » montre l'équipement (pièces, panoplies, exos et overs) avec les bases du jeu (PA, PM, PV, invocation), sans tes cartes ni tes parchemins. L'Initiative compte tes caractéristiques, comme en jeu. La Prospection est celle d'Aléa, comme en jeu : 100 + 5 × √Puissance d'Aléa (arrondi) + celle des objets, cartes et overs ; « Générer » vise ta cible sur ce total.</li>
       <li><b>Plafonds d'Aléa</b> : 50 % de résistance par élément, 16 PA, 8 PM et 9 PO une fois le stuff équipé (cartes comprises). Au-delà rien ne compte : une cible plus haute est ramenée au plafond, et un poids ne rapporte plus rien. Obtenu affiche la valeur plafonnée, la valeur brute est dans l'infobulle.</li>
       <li><b>Équivalences</b> (Règles du calcul) : la Puissance s'ajoute à chaque carac, et les Dommages à chaque dommage élémentaire, pour les cibles et les poids. Une cible de 1 000 Intelligence compte donc aussi ta Puissance. Si tu règles aussi la ligne Puissance ou Dommages, ce réglage compte en plus.</li>
       <li><b>Règles Aléa</b> (Apogée et Résonance) : un objet passé niveau 200 prend un multiplicateur de 752 ÷ (3,95 × niveau − 38), arrondi au millième (niveau 20 pour tout objet en dessous), sans dépasser la puissance max de son type. Seules les caractéristiques, la Vitalité, la Sagesse, l'Initiative, la Prospection, les dommages fixes, les soins, les résistances fixes, le tacle, la fuite, les retraits et esquives PA/PM montent, chacune jusqu'à son plafond (150 en Force, Intelligence, Chance et Agilité, Vitalité 500, Sagesse 60, Dommages 15…) et jamais sous sa valeur de base. La Résonance multiplie ensuite ces stats, les pods et les % de dommages et de résistance mêlée, distance et sorts, mais pas les % Dommages d'armes ni les % de résistance élémentaire. Bonus de panoplie : quand toutes les pièces portées d'une panoplie sont passées niveau 200, ses bonus sont multipliés par le plus bas de leurs multiplicateurs, chaque stat jusqu'à un plafond qui dépend du nombre d'objets (200 en caractéristiques à 4 objets et plus, Vitalité 500…) ; PA, PM, PO et % ne bougent pas, et la Résonance ne compte pas. Règles lues dans le code du client Aléa.</li>
@@ -744,7 +744,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
 <div class="runbar"><div class="in"><div class="st" id="status"></div><button type="button" class="btn ghost" id="stop" hidden>Arrêter</button><button type="button" class="go" id="go" title="Garde les pièces gardées (cadenas fermé) et choisit les autres pour ton objectif">Générer</button></div></div>
 
 <script type="application/json" id="example">{"example":true,"ui":{"v":1,"elems":["Feu"],"ratio":2,"portee":"distance","level":200,"minItemLevel":1,"apogee":true,"tier":0,"exo":{"AP":true,"MP":true,"Range":false},"base":{"AP":7,"MP":3},"equiv":{"pow":true,"dmg":true,"crit":false},"weights":{"Intelligence":1,"Fire Damage":2,"% Spell Damage":15,"% Ranged Damage":15},"mins":{},"caps":{"AP":12,"MP":6,"Range":4,"% Neutral Resistance":30,"% Earth Resistance":30,"% Fire Resistance":30,"% Water Resistance":30,"% Air Resistance":30},"items":{},"nResults":3,"diff":2,"timeLimit":30,"pet":true,"dropOnly":false,"parcho":{}},"results":[{"ids":[11563,32121,21224,19608,22192,22190,18002,22191,224,7520],"optimal":true,"status":"Optimal","score":81169,"wscore":1169,"ms":7126},{"ids":[15746,22189,15699,15187,22192,15186,15747,22191,224,8154],"optimal":true,"status":"Optimal","score":81134,"wscore":1134,"ms":11477},{"ids":[14065,22189,14130,9455,22192,8287,14064,22191,180,11971],"optimal":true,"status":"Optimal","score":81126,"wscore":1126,"ms":15138}],"pool":1814,"ms":33768}</script>
-<script src="engine-v83.js"></script>
+<script src="engine-v84.js"></script>
 <script>
 {
 const A = window.AleaEngine;
@@ -1128,7 +1128,7 @@ let bilanP = null;
 function loadBilan() {
   if (self.Bilan && self.BILAN_DATA) return Promise.resolve(self.Bilan);
   return bilanP || (bilanP = new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'bilan-v83.js';
+    const sc = document.createElement('script'); sc.src = 'bilan-v84.js';
     sc.onload = () => self.Bilan ? res(self.Bilan) : rej(new Error('bilan'));
     sc.onerror = () => { bilanP = null; rej(new Error('bilan')); };
     document.head.appendChild(sc);
@@ -1868,12 +1868,15 @@ function viewOf(ui, r) {
   const t = T.t, tc = E.capT(t), g = k => tc[E.idx[k]] || 0;
   return { ui, es, r, items, T, t, tc, te: E.effT(tc, t, es), g, al: E.alea(t, es) };   // te : Prospection d'Aléa comprise
 }
-/* « Stuff seul » (v83) : ce que donne l'équipement seul (pièces, panoplies, exos et overs), sans Ton perso : ni cartes du
-   Tirage, ni parchemins, ni bases du jeu (PA et PM de départ, PV, invocation). Puissance d'Aléa : le poids de rune des
-   stats de l'équipement ; Prospection : celle des objets, sans la base de 100 ni le bonus de la Puissance d'Aléa. */
+/* « Stuff seul » (v83, bases du jeu depuis la v84) : l'équipement (pièces, panoplies, exos et overs) avec les bases du jeu
+   (PA et PM de départ, pods de ta Base, PV de base et invocation ajoutés par charWin), sans les cartes du Tirage ni les
+   parchemins. Puissance d'Aléa : le poids de rune des stats de l'équipement ; Prospection : 100 de base + celle des objets,
+   sans le bonus de la Puissance d'Aléa (qui compte tes cartes). */
 function stuffOnly(V) {
-  const W = viewOf(Object.assign({}, V.ui, { base: {}, parcho: {}, pnu: 0, xc: {} }), V.r);
-  W.al = { power: E.alea(W.t, W.es).power, prosp: Math.max(0, W.t[E.idx.Prospecting] || 0), exact: true };
+  const nat = E.natVec(V.es), base = {};
+  ['AP', 'MP', 'pods'].forEach(k => { const v = nat[E.idx[k]]; if (v) base[k] = v; });
+  const W = viewOf(Object.assign({}, V.ui, { base, parcho: {}, pnu: 0, xc: {} }), V.r);
+  W.al = { power: E.alea(W.t, W.es).power, prosp: 100 + Math.max(0, W.t[E.idx.Prospecting] || 0), exact: true };
   W.only = true;
   return W;
 }
@@ -1892,7 +1895,7 @@ let DET = null, dlgIdx = 0;
 function loadDetails() { return DET || (DET = fetch('details.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))); }
 /* obtention sur Aléa (recettes, drops, coffres), lue dans les données du client : chargée à la demande */
 let OBT = null;
-function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v83').then(r => r.ok ? r.json() : null).catch(() => null)); }
+function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v84').then(r => r.ok ? r.json() : null).catch(() => null)); }
 const pc = x => String(x).replace('.', ',') + '\u00a0%';
 function obtSec(it, ob) {
   if (!ob) return '';
@@ -2019,7 +2022,7 @@ function charWin(V0, title) {
      Agilité, parchemins et équipement compris (E.eff). Crâ de Karl : 9 751 PV pleins sans stuff = ses caracs. */
   const bs = ui.base || {}, bv = k => +bs[k] || 0;
   const ini = V.te[E.idx.Initiative], ge = k => V.te[E.idx[k]];   // ge : avec la part des caracs (Initiative, Tacle, Fuite, retraits, esquives)
-  const inv = g('Summons') + (V.only || bv('Summons') >= 1 ? 0 : 1);   // 1 invocation de base, sauf si ta Base la contient (2 en jeu = 1 + 1 de carte)
+  const inv = g('Summons') + (bv('Summons') >= 1 ? 0 : 1);   // 1 invocation de base, sauf si ta Base la contient (2 en jeu = 1 + 1 de carte)
   const ex = V.al.exact;
   const hex = [['Vitality', g('Vitality'), 'Vitalité'], ['Strength', g('Strength'), 'Force'], ['Intelligence', g('Intelligence'), 'Intelligence'],
     ['Chance', g('Chance'), 'Chance'], ['Agility', g('Agility'), 'Agilité'], ['Wisdom', g('Wisdom'), 'Sagesse']]
@@ -2049,16 +2052,16 @@ function charWin(V0, title) {
   return `<div class="aw"><div class="aw-h"><span class="aw-t">${ic('g-sorts')}<h2>Caractéristiques</h2></span><kbd>C</kbd></div>
     <div class="aw-id"><span class="aw-av">${ic(ELEM[els[0] || 'Feu'].c)}</span><div><b>${esc(title || 'Stuff ' + (sel + 1))}</b><small>NIVEAU <i>${lvl}</i>${els.length ? ' | ' + els.join(' / ').toUpperCase() : ''}</small></div>
       <div class="aw-sc">${goals(V0).n ? 'Cibles<b>' + goals(V0).ok + '/' + goals(V0).n + '</b>' : 'Score<b>' + n0(V0.r.score) + '</b>'}</div></div>
-    <div class="aw-tg" role="group" aria-label="Stats de la fenêtre"><button type="button" data-stuffonly="0" aria-pressed="${!V.only}" title="Ton perso équipé : cartes, parchemins, bases du jeu et équipement">Avec ton perso</button><button type="button" data-stuffonly="1" aria-pressed="${!!V.only}" title="Seulement ce que donne l’équipement : pièces, panoplies, exos et overs">Stuff seul</button></div>
+    <div class="aw-tg" role="group" aria-label="Stats de la fenêtre"><button type="button" data-stuffonly="0" aria-pressed="${!V.only}" title="Ton perso équipé : cartes, parchemins, bases du jeu et équipement">Avec ton perso</button><button type="button" data-stuffonly="1" aria-pressed="${!!V.only}" title="L’équipement (pièces, panoplies, exos et overs) avec les bases du jeu, sans tes cartes ni tes parchemins">Stuff seul</button></div>
     <div class="aw-b"><div class="aw-hex">${hex}</div><div class="aw-m">
-      <div class="g2"><div class="wide" title="Même Vitalité que la colonne Obtenu de Caractéristiques">${r('Vitality', g('Vitality'), 'Vitalité')}<p class="pvl">${V.only ? `Vitalité de l’équipement seul : sans les ${n0(50 + 5 * lvl)} PV de base ni tes cartes` : `${n0(pv)} points de vie en combat : ${n0(50 + 5 * lvl)} de base au niveau ${lvl} + la Vitalité`}</p></div>${r('AP', g('AP'))}${r('Critical', g('Critical'))}${r('MP', g('MP'))}${r('Power', g('Power'))}${r('Range', g('Range'))}${r('Summons', inv)}</div>
-      ${sep}<div class="g2"><div class="wide" title="${V.only ? 'Score d\u2019Aléa de l\u2019équipement seul : le poids de rune de ses stats, sans ta Puissance sans équipement.' : ex ? 'Score d\u2019Aléa (pas la stat Puissance) : ta Puissance sans équipement (Ton perso) + celle de l\u2019équipement, comme en jeu.' : 'Score d\u2019Aléa (pas la stat Puissance), calculé avec tes cartes. Mets la Puissance de ton Bilan du run dans Ton perso pour la valeur exacte du jeu.'}">${r('g-alea', V.al.power, V.only ? 'Puissance d\u2019Aléa du stuff' : ex ? 'Puissance d\u2019Aléa' : 'Puissance d\u2019Aléa*')}</div><div class="wide" title="${V.only ? 'Prospection des objets seuls, sans la base de 100 ni le bonus de la Puissance d\u2019Aléa' : `100 + 5 × √Puissance d'Aléa (arrondi) + Prospection des objets${ex ? '' : '. Estimation.'}`}">${r('Prospecting', V.al.prosp, V.only ? 'Prospection des objets' : ex ? 'Prospection' : 'Prospection*')}${!V.only && (ui.caps || {}).Prospecting != null && (ui.caps || {}).Prospecting !== '' ? `<p class="pvl">${ppParts(V).txt}</p>` : ''}</div>${r('pods', g('pods'))}</div>
+      <div class="g2"><div class="wide" title="Même Vitalité que la colonne Obtenu de Caractéristiques">${r('Vitality', g('Vitality'), 'Vitalité')}<p class="pvl">${n0(pv)} points de vie en combat : ${n0(50 + 5 * lvl)} de base au niveau ${lvl} + la Vitalité${V.only ? ' de l’équipement' : ''}</p></div>${r('AP', g('AP'))}${r('Critical', g('Critical'))}${r('MP', g('MP'))}${r('Power', g('Power'))}${r('Range', g('Range'))}${r('Summons', inv)}</div>
+      ${sep}<div class="g2"><div class="wide" title="${V.only ? 'Score d\u2019Aléa de l\u2019équipement seul : le poids de rune de ses stats, sans ta Puissance sans équipement.' : ex ? 'Score d\u2019Aléa (pas la stat Puissance) : ta Puissance sans équipement (Ton perso) + celle de l\u2019équipement, comme en jeu.' : 'Score d\u2019Aléa (pas la stat Puissance), calculé avec tes cartes. Mets la Puissance de ton Bilan du run dans Ton perso pour la valeur exacte du jeu.'}">${r('g-alea', V.al.power, V.only ? 'Puissance d\u2019Aléa du stuff' : ex ? 'Puissance d\u2019Aléa' : 'Puissance d\u2019Aléa*')}</div><div class="wide" title="${V.only ? '100 de base + la Prospection des objets, sans le bonus de la Puissance d\u2019Aléa (il compte tes cartes)' : `100 + 5 × √Puissance d'Aléa (arrondi) + Prospection des objets${ex ? '' : '. Estimation.'}`}">${r('Prospecting', V.al.prosp, V.only ? 'Prospection (base + objets)' : ex ? 'Prospection' : 'Prospection*')}${!V.only && (ui.caps || {}).Prospecting != null && (ui.caps || {}).Prospecting !== '' ? `<p class="pvl">${ppParts(V).txt}</p>` : ''}</div>${r('pods', g('pods'))}</div>
       ${sep}<div class="g2">${r('Lock', ge('Lock'))}${r('Dodge', ge('Dodge'))}${r('AP Reduction', ge('AP Reduction'))}${r('AP Parry', ge('AP Parry'))}${r('MP Reduction', ge('MP Reduction'))}${r('MP Parry', ge('MP Parry'))}${r('Initiative', ini)}${r('Heals', g('Heals'))}${none('g-renvoi', 'Renvoi')}</div>
       ${sep}<table class="dt"><thead><tr><th></th><th>DMG.</th><th>RES.</th><th>RES.%</th></tr></thead><tbody>${rows}</tbody></table>
       ${sep}<div class="sub">Bonus complémentaires</div>
       <div class="g2">${r('Damage', g('Damage'))}${none('g-pieges', 'Pièges (fixe)')}<div class="wide">${r('Power (traps)', g('Power (traps)'))}</div></div>
     </div></div>
-    <div class="aw-f">${V.only ? `<span class="aw-on"><b>Stuff seul</b> : pièces, panoplies, exos et overs, sans tes cartes du Tirage, tes parchemins ni les bases du jeu (PA, PM, PV, invocation). Cibles et score : ceux de ton perso équipé.</span>${eff ? '<br>' : ''}` : ''}${eff}${ex ? '' : `${eff ? '<br>' : ''}* Estimations : Puissance d\u2019Aléa calculée avec ta Base. Mets ta Puissance sans équipement, lue en jeu, dans Ton perso pour des valeurs exactes.`}
+    <div class="aw-f">${V.only ? `<span class="aw-on"><b>Stuff seul</b> : pièces, panoplies, exos et overs, avec les bases du jeu (7 PA, 3 PM, PV de base, invocation), sans tes cartes du Tirage ni tes parchemins. Cibles et score : ceux de ton perso équipé.</span>${eff ? '<br>' : ''}` : ''}${eff}${ex ? '' : `${eff ? '<br>' : ''}* Estimations : Puissance d\u2019Aléa calculée avec ta Base. Mets ta Puissance sans équipement, lue en jeu, dans Ton perso pour des valeurs exactes.`}
       <details class="aw-more"><summary>Comment c'est calculé</summary>${mins.length ? `Rés % visée : ${RES5.map(k => resC(k) ?? 0).join('/')} (en orange si pas atteinte). ` : ''}PV et Invocation comptent les bases du jeu. Initiative : 1 par point de Force, Intelligence, Chance et Agilité, plus la stat, PV au max (en jeu, elle baisse avec tes PV). Tacle et Fuite : +1 par 10 d\u2019Agilité ; retraits et esquives : +1 par 10 de Sagesse. PA, PM, PO et % de rés au plafond d\u2019Aléa (16, 8, 9, 50 %). Pods : ta Base + l\u2019équipement. Prospection = 100 + 5 × √Puissance d\u2019Aléa (arrondi) + Prospection des objets.${ex ? ' Puissance d\u2019Aléa : la tienne sans équipement (Ton perso) + celle de l\u2019équipement.' : ''} Renvoi et Pièges (fixe) : non suivis.</details></div></div>`;
 }
 function stuffText(V, name) {
@@ -2820,7 +2823,7 @@ function status(msg) {
 }
 function getWorker() {
   if (worker) return worker;
-  try { worker = new Worker('solver-v83.js'); } catch (e) { worker = null; return null; }
+  try { worker = new Worker('solver-v84.js'); } catch (e) { worker = null; return null; }
   worker.onmessage = onWorker;
   worker.onerror = ev => { ev.preventDefault(); worker = null; if (running) finishGen({ error: 'Le moteur de calcul n’a pas pu démarrer dans ce navigateur.' }); };
   return worker;
@@ -3125,7 +3128,7 @@ function acctDirty() {
 }
 function sbLoad() {
   if (SBP) return SBP;
-  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v83'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
+  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v84'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
     .then(() => (SB = window.supabase.createClient(SUPA.url, SUPA.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'easystuff-auth' } })));
   SBP.catch(() => { SBP = null; });
   return SBP;
@@ -3332,7 +3335,7 @@ paintControls();
 renderTable();
 status();
 if (ACC_ON) { if (ACC && ACC.uid) acctState('sync'); else paintAcct(); }
-fetch('data.json?v=v83').then(r => r.json()).then(d => {
+fetch('data.json?v=v84').then(r => r.json()).then(d => {
   E = new A(d);
   /* anciens multiplicateurs mesurés que la formule redonne maintenant (Anneau Poli, Bottes Grunob) : inutiles */
   let mig = false;
