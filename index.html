@@ -313,6 +313,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fm-it .fm-left{margin-left:auto;font-size:13px}
 .fm-bar{display:flex;gap:2px;height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
 .fm-bar i{display:block;height:100%;min-width:4px}
+.fm-rs{margin:7px 0 0;font:600 12.5px/1.35 "Nunito Sans",sans-serif;color:var(--mut)}
 .fm-b{display:grid;gap:10px;padding:12px 14px 14px}
 .fm-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:4px 0 0;font-size:17px}
 .fm-h small{font:600 12.5px/1.3 "Nunito Sans",sans-serif;color:var(--mut)}
@@ -685,7 +686,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
       <li><b>Équivalences</b> (Règles du calcul) : la Puissance s'ajoute à chaque carac, et les Dommages à chaque dommage élémentaire, pour les cibles et les poids. Une cible de 1 000 Intelligence compte donc aussi ta Puissance. Si tu règles aussi la ligne Puissance ou Dommages, ce réglage compte en plus.</li>
       <li><b>Règles Aléa</b> (Apogée et Résonance) : un objet passé niveau 200 prend un multiplicateur de 752 ÷ (3,95 × niveau − 38), arrondi au millième (niveau 20 pour tout objet en dessous), sans dépasser la puissance max de son type. Seules les caractéristiques, la Vitalité, la Sagesse, l'Initiative, la Prospection, les dommages fixes, les soins, les résistances fixes, le tacle, la fuite, les retraits et esquives PA/PM montent, chacune jusqu'à son plafond (150 en Force, Intelligence, Chance et Agilité, Vitalité 500, Sagesse 60, Dommages 15…) et jamais sous sa valeur de base. La Résonance multiplie ensuite ces stats, les pods et les % de dommages et de résistance mêlée, distance et sorts, mais pas les % Dommages d'armes ni les % de résistance élémentaire. Bonus de panoplie : quand toutes les pièces portées d'une panoplie sont passées niveau 200, ses bonus sont multipliés par le plus bas de leurs multiplicateurs, chaque stat jusqu'à un plafond qui dépend du nombre d'objets (200 en caractéristiques à 4 objets et plus, Vitalité 500…) ; PA, PM, PO et % ne bougent pas, et la Résonance ne compte pas. Règles lues dans le code du client Aléa.</li>
       <li><b>Drop seulement</b> (Règles du calcul) : le calcul ne prend que des pièces qu'un monstre ou un boss lâche sur Aléa, sans les pièces seulement craftables. Une pièce gardée de Ton stuff reste ; les familiers dépendent de « Avec familier ».</li>
-      <li><b>Drop de boss seulement</b> (Règles du calcul) : seulement des pièces qu'un boss de donjon lâche. En Tourment avec la case « Niveau 200 », le boss les donne déjà au niveau 200 et avec leur Résonance : pas de Cristal d'Apogée à prévoir. Règle la Résonance sur ton Tourment (I Éveillé, II Résonant, III Ascendant, IV et V Légendaire). Une pièce gardée de Ton stuff reste ; les familiers suivent « Avec familier ». Les limites de niveau du butin classique (Bouftou Royal, Kardorim, Gelano…) ne comptent pas en Tourment.</li></ul><h4 class="hh">3 · Ton stuff</h4><ul class="legend"><li><b>Ton stuff et Générer</b> : tes pièces emplacement par emplacement, comme sur DofusBook. Touche une case vide pour choisir une pièce, ou une pièce puis « Changer » dans sa fiche : la liste classe d'abord les <b>meilleures pour ton stuff</b> (même score que le calcul, avec ce que chacune change) ; « Par niveau » pour l'ordre habituel. Chaque pièce est <b>gardée</b> (cadenas fermé) ou <b>libre</b> : une pièce que tu choisis est gardée, une pièce trouvée par le calcul est libre ; touche le cadenas pour changer. <b>Générer</b> (en bas) garde les pièces gardées, leurs exos et leurs overs, et choisit les autres au mieux pour tes cibles, tes poids et tes règles ; Annuler remet Ton stuff comme avant. Pour une autre proposition : « Exclure » sur la pièce que tu ne veux pas (ou dans sa fiche) la retire de Ton stuff et « Générer » ne la proposera plus, puis Générer. Annuler juste après la remet ; plus tard, « Pièces exclues ». Après avoir posé une pièce d'une panoplie, « Toute la panoplie » met les autres d'un coup, gardées, avec Annuler. La croix retire seulement la pièce : « Générer » peut la reproposer. Les stats, la colonne Obtenu et la fenêtre Caractéristiques suivent en direct, avec ton perso (cartes, parchemins, niveau). Sur chaque pièce : sa Résonance, et ses <b>exos et overs</b> de n'importe quelle stat (« Exo / over ») avec les règles de poids d'Aléa : une ligne ne dépasse pas 101 de poids, over et exos d'une pièce partagent 101, et un seul PA, PM et PO exotiques comptent. Ils s'ajoutent à la pièce telle qu'elle est (Apogée, Résonance). « Vider » retire toutes les pièces (avec Annuler). Chaque perso a son propre stuff.</li>
+      <li><b>Drop de boss seulement</b> (Règles du calcul) : seulement des pièces qu'un boss de donjon lâche. En Tourment avec la case « Niveau 200 », le boss les donne déjà au niveau 200 et avec leur Résonance : pas de Cristal d'Apogée à prévoir. Règle la Résonance sur ton Tourment (I Éveillé, II Résonant, III Ascendant, IV et V Légendaire). Une pièce gardée de Ton stuff reste ; les familiers suivent « Avec familier ». Les limites de niveau du butin classique (Bouftou Royal, Kardorim, Gelano…) ne comptent pas en Tourment.</li></ul><h4 class="hh">3 · Ton stuff</h4><ul class="legend"><li><b>Ton stuff et Générer</b> : tes pièces emplacement par emplacement, comme sur DofusBook. Touche une case vide pour choisir une pièce, ou une pièce puis « Changer » dans sa fiche : la liste classe d'abord les <b>meilleures pour ton stuff</b> (même score que le calcul, avec ce que chacune change) ; « Par niveau » pour l'ordre habituel. Chaque pièce est <b>gardée</b> (cadenas fermé) ou <b>libre</b> : une pièce que tu choisis est gardée, une pièce trouvée par le calcul est libre ; touche le cadenas pour changer. <b>Générer</b> (en bas) garde les pièces gardées, leurs exos et leurs overs, et choisit les autres au mieux pour tes cibles, tes poids et tes règles ; Annuler remet Ton stuff comme avant. Pour une autre proposition : « Exclure » sur la pièce que tu ne veux pas (ou dans sa fiche) la retire de Ton stuff et « Générer » ne la proposera plus, puis Générer. Annuler juste après la remet ; plus tard, « Pièces exclues ». Après avoir posé une pièce d'une panoplie, « Toute la panoplie » met les autres d'un coup, gardées, avec Annuler. La croix retire seulement la pièce : « Générer » peut la reproposer. Les stats, la colonne Obtenu et la fenêtre Caractéristiques suivent en direct, avec ton perso (cartes, parchemins, niveau). Sur chaque pièce : sa Résonance, et ses <b>exos et overs</b> de n'importe quelle stat (« Exo / over ») avec les règles de poids d'Aléa : une ligne ne dépasse pas 101 de poids, over et exos d'une pièce partagent 101, et un seul PA, PM et PO exotiques comptent. Ces limites se comptent avant la Résonance : posés avant les cristaux, exos et overs sont ensuite multipliés par le palier (×2 en Primordial), sauf PA, PM, PO, % critique, invocations, % résistance élémentaire et % Dommages d'armes. Tu saisis les valeurs telles qu'elles s'affichent sur la pièce (Apogée, Résonance). « Vider » retire toutes les pièces (avec Annuler). Chaque perso a son propre stuff.</li>
       <li><b>Partager un stuff</b> (sous Ton stuff, « Copier le lien ») : le lien l'ouvre en aperçu chez un autre joueur, avec tes réglages, sans toucher aux siens ; il peut le mettre dans son stuff ou le garder dans un nouveau perso. « En texte » le copie pour Discord. Si le lien n'ouvre rien, colle-le dans « Ouvrir un stuff partagé », en haut de Ton stuff.</li>
       <li><b>Comparaison</b> : sous Ton stuff, d'abord tes stats avec une cible (vert : atteinte, orange : pas encore), puis les pièces ; « Toutes les stats » montre le reste, le meilleur stuff de chaque ligne sur fond vert. Sous chaque valeur, l'écart avec Ton stuff (ou avec le stuff en aperçu). Les stuffs cochés « Comparer » dans Mes stuffs s'ajoutent au tableau (4 au plus), avec leurs réglages (cartes, exos, Résonance) ; les cibles et les poids sont ceux du stuff affiché.</li>
       <li><b>Mes stuffs</b> (à droite sur PC, en bas sur téléphone) : sous Ton stuff, « Garder dans Mes stuffs » le met de côté avec un nom, jusqu'à 20 : plusieurs versions à comparer, ton stuff actuel en jeu, celui d'un ami. Ouvrir (en aperçu, sans toucher à Ton stuff), Mettre dans Ton stuff, Partager (lien copié), Renommer, Supprimer (avec Annuler). Chaque perso a ses stuffs ; « Copier mes persos » les emporte sur un autre appareil.</li></ul><h4 class="hh">Pièces exclues et sauvegarde</h4><ul class="legend"><li><b>Pièces exclues</b> (bloc du même nom) : « Générer » ne propose jamais ces pièces. « Exclure » sur une pièce de Ton stuff l'ajoute à la liste ; la recherche (2 lettres, suggestions, flèches et Entrée au clavier) en exclut une à l'avance, ou toute une panoplie. « Remettre » la remet en jeu.</li>
@@ -738,7 +739,7 @@ textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:
 <div class="runbar"><div class="in"><div class="st" id="status"></div><button type="button" class="btn ghost" id="stop" hidden>Arrêter</button><button type="button" class="go" id="go" title="Garde les pièces gardées (cadenas fermé) et choisit les autres pour ton objectif">Générer</button></div></div>
 
 <script type="application/json" id="example">{"example":true,"ui":{"v":1,"elems":["Feu"],"ratio":2,"portee":"distance","level":200,"minItemLevel":1,"apogee":true,"tier":0,"exo":{"AP":true,"MP":true,"Range":false},"base":{"AP":7,"MP":3},"equiv":{"pow":true,"dmg":true,"crit":false},"weights":{"Intelligence":1,"Fire Damage":2,"% Spell Damage":15,"% Ranged Damage":15},"mins":{},"caps":{"AP":12,"MP":6,"Range":4,"% Neutral Resistance":30,"% Earth Resistance":30,"% Fire Resistance":30,"% Water Resistance":30,"% Air Resistance":30},"items":{},"nResults":3,"diff":2,"timeLimit":30,"pet":true,"dropOnly":false,"parcho":{}},"results":[{"ids":[11563,32121,21224,19608,22192,22190,18002,22191,224,7520],"optimal":true,"status":"Optimal","score":81169,"wscore":1169,"ms":7126},{"ids":[15746,22189,15699,15187,22192,15186,15747,22191,224,8154],"optimal":true,"status":"Optimal","score":81134,"wscore":1134,"ms":11477},{"ids":[14065,22189,14130,9455,22192,8287,14064,22191,180,11971],"optimal":true,"status":"Optimal","score":81126,"wscore":1126,"ms":15138}],"pool":1814,"ms":33768}</script>
-<script src="engine-v81.js"></script>
+<script src="engine-v82.js"></script>
 <script>
 {
 const A = window.AleaEngine;
@@ -1122,7 +1123,7 @@ let bilanP = null;
 function loadBilan() {
   if (self.Bilan && self.BILAN_DATA) return Promise.resolve(self.Bilan);
   return bilanP || (bilanP = new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'bilan-v81.js';
+    const sc = document.createElement('script'); sc.src = 'bilan-v82.js';
     sc.onload = () => self.Bilan ? res(self.Bilan) : rej(new Error('bilan'));
     sc.onerror = () => { bilanP = null; rej(new Error('bilan')); };
     document.head.appendChild(sc);
@@ -1876,7 +1877,7 @@ let DET = null, dlgIdx = 0;
 function loadDetails() { return DET || (DET = fetch('details.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))); }
 /* obtention sur Aléa (recettes, drops, coffres), lue dans les données du client : chargée à la demande */
 let OBT = null;
-function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v81').then(r => r.ok ? r.json() : null).catch(() => null)); }
+function loadObt() { return OBT || (OBT = fetch('obtention.json?v=v82').then(r => r.ok ? r.json() : null).catch(() => null)); }
 const pc = x => String(x).replace('.', ',') + '\u00a0%';
 function obtSec(it, ob) {
   if (!ob) return '';
@@ -1952,7 +1953,7 @@ function itemSheet(V, idx, det, ob) {
     <div class="isec ihd">${esc(it[3])} · Niveau <b>${m !== 1 || it[5] >= 200 ? 200 : it[5]}</b>${set ? `<div class="iset">${esc(set[0])}</div>` : ''}</div>
     <div class="isec"><h3>Statut</h3>${stat.map(x => `<div class="stt">${x}</div>`).join('')}</div>
     ${wep}
-    <div class="isec"><h3>Effets</h3>${effs || `<p class="inote0">Aucune caractéristique${set ? ' : la pièce compte seulement pour le bonus de sa panoplie' : ''}.</p>`}<p class="inote0">${A.isPet(it) ? 'Stats max : sur Aléa, le familier s\u2019obtient directement ainsi.' : 'Premier nombre : le jet max, celui que la page compte. Entre crochets : la fourchette du jeu.' + (fl && fl.length ? ` En bleu, les exos ; encadrés, les overs, au-delà du jet max (forgemagie : poids ${n2(fmUsed(fl))} sur ${FM_BUDGET}).` : '')}</p></div>
+    <div class="isec"><h3>Effets</h3>${effs || `<p class="inote0">Aucune caractéristique${set ? ' : la pièce compte seulement pour le bonus de sa panoplie' : ''}.</p>`}<p class="inote0">${A.isPet(it) ? 'Stats max : sur Aléa, le familier s\u2019obtient directement ainsi.' : 'Premier nombre : le jet max, celui que la page compte. Entre crochets : la fourchette du jeu.' + (fl && fl.length ? ` En bleu, les exos ; encadrés, les overs, au-delà du jet max (forgemagie : poids ${n2(fmUsedR(it, fl, V.es))} sur ${FM_BUDGET}, compté avant la Résonance).` : '')}</p></div>
     ${pano}
     ${obtSec(it, ob)}
     <div class="inav"><button type="button" data-dlg="prev" aria-label="Objet précédent">‹</button><span>${idx + 1} / ${list.length}</span><button type="button" data-dlg="next" aria-label="Objet suivant">›</button><span class="sp"></span>
@@ -2209,20 +2210,33 @@ function migB(r) {
    comprises : « sur un objet de Résonance, les maximums sont ceux de son palier »). Exo : stat que la pièce n'a pas ;
    over : au-delà de sa valeur. Règles d'Aléa (guide du jeu, « Les limites ») : une ligne ne dépasse pas un poids de 101,
    les over et exos d'une pièce partagent un budget de 101, et équipés, un seul PA, un seul PM et une seule PO exotiques
-   comptent. Poids des runes : PA 100, PM 90, PO 51, invocation 30 (guide), les autres comme pour la Puissance d'Aléa. */
+   comptent. Poids des runes : PA 100, PM 90, PO 51, invocation 30 (guide), les autres comme pour la Puissance d'Aléa.
+   Ces limites se comptent avant la Résonance (v82) : exos et overs posés avant les cristaux sont ensuite multipliés par le
+   palier, comme le reste de la ligne (guide, « Les cristaux de résonance » : « tes runes montent aussi »). Une valeur affichée
+   v sur une pièce au palier ×r pèse donc v ÷ r × poids, et la ligne se mesure sans Résonance (jet max avec l'Apogée).
+   Ni PA, PM, PO, % critique, invocations, % de résistance élémentaire ni % Dommages d'armes ne sont multipliés (r = 1). */
 const FMW = Object.assign({}, A.ALEA_W, { Prospecting: 3 }), FM_LINE = 101, FM_BUDGET = 101;
 const fmW = st => FMW[st] || 0;
 const fmUsed = L => (L || []).reduce((a, l) => a + l[1] * fmW(l[0]), 0);
 const fmRoom = (st, M) => { const w = fmW(st); return w > 0 ? Math.max(0, Math.floor((FM_LINE + 1e-9) / w - M + 1e-9)) : 0; };   // la ligne reste sous 101 de poids
 const fmFit = (used, st) => Math.floor((FM_BUDGET - used + 1e-9) / fmW(st));                                                     // budget restant de la pièce
+/* même chose avec la Résonance de la pièce : r, multiplicateur de la stat (1 sans Résonance ou pour une stat non multipliée) */
+const fmR = (it, st, es) => it && !A.isPet(it) && E.idx[st] != null && E.resoUp[E.idx[st]] ? A.TIERS[E.tierOf(it, es)] / 100 : 1;
+const fmWr = (it, st, es) => fmW(st) / fmR(it, st, es);                                                 // poids d'un point affiché
+const fmUsedR = (it, L, es) => (L || []).reduce((a, l) => a + l[1] * fmWr(it, l[0], es), 0);
+const fmRoomR = (it, st, M0, es) => Math.floor(fmRoom(st, M0) * fmR(it, st, es) + 1e-9);               // M0 : la ligne sans Résonance
+const fmFitR = (it, used, st, es) => Math.floor(fmFit(used, st) * fmR(it, st, es) + 1e-9);
+/* réglages sans Résonance (pièces au palier 0), pour mesurer les lignes avant les cristaux */
+function fmEs0(es) { const items = {}; for (const id in (es.items || {})) items[id] = Object.assign({}, es.items[id], { tier: 0 }); return Object.assign({}, es, { tier: 0, items }); }
 const fmLab = (it, l) => EXK.includes(l[0]) ? `Exo ${EXL[l[0]]}` : `${natural(it, l[0]) ? 'Over' : 'Exo'} ${FR[l[0]]} +${n0(l[1])}`;
 const hasExo = (f, st) => f.some(L => L.some(l => l[0] === st));
 function fmEs() { return E.fromUI(Object.assign({}, S, { exo: {} })); }
 /* Remet la forgemagie d'aplomb : lignes hors règles ramenées à ce qui passe, un seul exo PA, PM et PO, et seulement s'il est
    coché (case Exo) ; un exo coché sans pièce va sur la moins chère qui peut le prendre (comme « Où mettre les exos »). */
 function normF(ids, f0, nc) {
-  const es = (nc && nc.es) || fmEs(), nat = (nc && nc.nat) || {}, at = k => ids[k] != null ? E.byId[ids[k]] : null;
-  const M = (k, st) => { const a = at(k); if (!a) return 0; const v = nat[a[0]] || (nat[a[0]] = E.itemStats(a, es)); return v[E.idx[st]] || 0; };
+  const es = (nc && nc.es) || fmEs(), at = k => ids[k] != null ? E.byId[ids[k]] : null;
+  const es0 = nc ? (nc.es0 || (nc.es0 = fmEs0(es))) : fmEs0(es), nat0 = nc ? (nc.nat0 || (nc.nat0 = {})) : {};
+  const M = (k, st) => { const a = at(k); if (!a) return 0; const v = nat0[a[0]] || (nat0[a[0]] = E.itemStats(a, es0)); return v[E.idx[st]] || 0; };   // ligne avant la Résonance
   const f = ORDER.map((_, k) => ((f0 && f0[k]) || []).map(l => [l[0], +l[1]])), seen = {};
   f.forEach((L, k) => {
     const a = at(k);
@@ -2233,9 +2247,9 @@ function normF(ids, f0, nc) {
       const w = fmW(st);
       if (!(w > 0) || E.idx[st] == null || has[st]) return;
       if (EXK.includes(st) && (seen[st] || !S.exo[st])) return;
-      v = Math.min(Math.floor(v) || 0, fmRoom(st, M(k, st)), fmFit(used, st));
+      v = Math.min(Math.floor(v) || 0, fmRoomR(a, st, M(k, st), es), fmFitR(a, used, st, es));
       if (v <= 0) return;
-      used += v * w; has[st] = 1; if (EXK.includes(st)) seen[st] = 1;
+      used += v * fmWr(a, st, es); has[st] = 1; if (EXK.includes(st)) seen[st] = 1;
       out.push([st, v]);
     });
     f[k] = out;
@@ -2243,7 +2257,7 @@ function normF(ids, f0, nc) {
   EXK.forEach(st => {
     if (!S.exo[st] || seen[st]) return;
     let best = -1;
-    ids.forEach((id, k) => { const a = at(k); if (a && !A.isPet(a) && fmRoom(st, M(k, st)) >= 1 && fmFit(fmUsed(f[k]), st) >= 1 && (best < 0 || a[5] < at(best)[5])) best = k; });
+    ids.forEach((id, k) => { const a = at(k); if (a && !A.isPet(a) && fmRoomR(a, st, M(k, st), es) >= 1 && fmFitR(a, fmUsedR(a, f[k], es), st, es) >= 1 && (best < 0 || a[5] < at(best)[5])) best = k; });
     if (best >= 0) { f[best].push([st, 1]); seen[st] = 1; }
   });
   return f;
@@ -2403,21 +2417,24 @@ function openFM(k) {
 function fmCtx() {
   const k = fmK, it = k != null && B.ids[k] != null && E.byId[B.ids[k]];
   if (!it) return null;
-  const nat = E.itemStats(it, fmEs()), L = B.f[k] || [], used = fmUsed(L), M = st => nat[E.idx[st]] || 0;
-  const xw = fmUsed(L.filter(l => EXK.includes(l[0])));   // un exo PA, PM ou PO remplace celui de la pièce : son poids se libère
-  /* valeur max d'une ligne : sous 101 de poids, et dans le budget (en comptant ce qu'elle prend déjà) */
-  const max = (st, own) => Math.min(fmRoom(st, M(st)), fmFit(used - (own || 0) * fmW(st) - (EXK.includes(st) && !own ? xw : 0), st));
+  const es = fmEs(), nat = E.itemStats(it, es), nat0 = E.itemStats(it, fmEs0(es)), L = B.f[k] || [];
+  const M = st => nat[E.idx[st]] || 0, M0 = st => nat0[E.idx[st]] || 0, r = st => fmR(it, st, es), wr = st => fmWr(it, st, es);
+  const used = fmUsedR(it, L, es);   // poids comptés avant la Résonance
+  const xw = fmUsedR(it, L.filter(l => EXK.includes(l[0])), es);   // un exo PA, PM ou PO remplace celui de la pièce : son poids se libère
+  /* valeur max d'une ligne : sous 101 de poids et dans le budget (en comptant ce qu'elle prend déjà), avant la Résonance */
+  const room = st => fmRoomR(it, st, M0(st), es);
+  const max = (st, own) => Math.min(room(st), fmFitR(it, used - (own || 0) * wr(st) - (EXK.includes(st) && !own ? xw : 0), st, es));
   const why = st => L.some(l => l[0] === st) ? 'déjà sur la pièce'
     : EXK.includes(st) && M(st) > 0 ? `${EXL[st]} naturel : pas d'exo`
-    : fmRoom(st, M(st)) < 1 ? 'ligne déjà à 101 de poids' : max(st, 0) < 1 ? 'pas assez de budget' : '';
-  return { k, it, L, used, M, max, why };
+    : room(st) < 1 ? 'ligne déjà à 101 de poids' : max(st, 0) < 1 ? 'pas assez de budget' : '';
+  return { k, it, L, used, M, max, why, r, wr };
 }
 function fmHint() {
   const c = fmCtx(), sel = $('#fmst'), inp = $('#fmval');
   if (!c || !sel || !inp) return;
   const st = sel.value, mx = st ? c.max(st, 0) : 0, ov = st && natural(c.it, st);
   inp.max = String(Math.max(1, mx)); if (!(+inp.value >= 1 && +inp.value <= mx)) inp.value = String(Math.max(1, mx));
-  $('#fmhint').innerHTML = !st ? 'Aucune autre stat ne tient sur cette pièce.' : `${ov ? `Over : ${n0(c.M(st))} → ${n0(c.M(st) + mx)} au plus` : `Exo : +${n0(mx)} au plus`} · poids ${n2(fmW(st))} par point.`;
+  $('#fmhint').innerHTML = !st ? 'Aucune autre stat ne tient sur cette pièce.' : `${ov ? `Over : ${n0(c.M(st))} → ${n0(c.M(st) + mx)} au plus` : `Exo : +${n0(mx)} au plus`} · poids ${n2(c.wr(st))} par point${c.r(st) > 1 ? ` (${n2(fmW(st))} ÷ ${nm(c.r(st))} : compté avant la Résonance)` : ''}.`;
 }
 /* couleur d'une stat : celle de son icône (premier « fill » du symbole), pour la jauge du budget */
 const ICOL = {};
@@ -2429,12 +2446,12 @@ function icCol(st) {
 function paintFM() {
   const c = fmCtx(), dl = $('#fmdlg');
   if (!c) { if (dl.open) dl.close(); return; }
-  const { k, it, L, used, M, max, why } = c, left = FM_BUDGET - used, es = fmEs(), slot = ORDER[k];
+  const { k, it, L, used, M, max, why, wr } = c, left = FM_BUDGET - used, es = fmEs(), slot = ORDER[k];
   const sc = dl.scrollTop, was = sel => { const d = dl.querySelector(sel); return !!(d && d.open); };
   const m = E.mult(it, es), tier = E.tierOf(it, es), lab = st => esc(FR[st] || TLAB[st]).replace(/^% /, '%\u00a0');   // libellés courts (Do Feu, % Rés Terre) ; « % » reste collé au mot suivant
   const lv = m !== 1 ? `Niv ${it[5]} → 200 ×${nm(m)}` : `Niv ${it[5]}`;
   /* jauge : une part par ligne, à la couleur de sa stat */
-  const seg = L.map(([st, v]) => { const w = v * fmW(st); return `<i style="width:${Math.min(100, w / FM_BUDGET * 100)}%;background:${icCol(st)}" title="${esc(fmLab(it, [st, v]))} : poids ${n2(w)}"></i>`; }).join('');
+  const seg = L.map(([st, v]) => { const w = v * wr(st); return `<i style="width:${Math.min(100, w / FM_BUDGET * 100)}%;background:${icCol(st)}" title="${esc(fmLab(it, [st, v]))} : poids ${n2(w)}"></i>`; }).join('');
   /* exos PA, PM, PO : une carte chacun */
   const swap = L.find(l => EXK.includes(l[0]));
   const cards = EXK.map(st => {
@@ -2446,7 +2463,7 @@ function paintFM() {
   /* une ligne : over d'une stat de la pièce ou exo d'une autre stat, avec − valeur + */
   const row = (st, over) => {
     const v = ((L.find(l => l[0] === st) || [])[1]) || 0, w = v ? '' : why(st), mx = v ? max(st, v) : w ? 0 : max(st, 0);
-    const pw = `<span class="nw">· poids ${n2(v * fmW(st))}</span>`;   // « poids N » ne se coupe pas
+    const pw = `<span class="nw">· poids ${n2(v * wr(st))}</span>`;   // « poids N » ne se coupe pas (compté avant la Résonance)
     const sub = over ? (v ? `${n0(M(st))} → <b>${n0(M(st) + v)}</b> ${pw}` : `jet max ${n0(M(st))}${w ? ` · ${esc(FM_SHORT[w] || w)}` : ''}`)
       : `exo <b>+${n0(v)}</b> ${pw}`;
     const step = `<span class="fm-st"><button type="button" data-fmdec="${st}" aria-label="${lab(st)} : un de moins"${v ? '' : ' disabled'}>−</button>`
@@ -2469,17 +2486,17 @@ function paintFM() {
   dl.innerHTML = `<div class="pk-top"><div class="pk-h"><h2 id="fm-t">Exos et overs</h2><button type="button" class="kx" data-fmx aria-label="Fermer">×</button></div>
     <div class="fm-hd"><span class="fm-sl"><svg aria-hidden="true"><use href="#i-${slot}"/></svg></span><div><b>${esc(it[1])}</b><small>${SLOT_FR[slot]} · ${lv} · ${esc(tier ? A.TIER_NAMES[tier] : 'Sans Résonance')}</small></div></div>
     <p class="fm-it"><span>Budget de forgemagie</span> <b>${n2(used)}</b> / ${FM_BUDGET}<span class="fm-left">${left > 0 ? `reste ${n2(left)}` : 'plein'}</span></p>
-    <div class="fm-bar" role="img" aria-label="Poids utilisé : ${n2(used)} sur ${FM_BUDGET}">${seg}</div></div>
+    <div class="fm-bar" role="img" aria-label="Poids utilisé : ${n2(used)} sur ${FM_BUDGET}">${seg}</div>${tier ? `<p class="fm-rs">Poids comptés avant la Résonance : posés avant les cristaux, tes exos et overs sont multipliés par ${nm(A.TIERS[tier] / 100)} (sauf PA, PM, PO, % critique, invocations, % résistance et % armes).</p>` : ''}</div>
     <div class="fm-b">
     <h3 class="fm-h">Exo <small>+1, un seul de chaque compte dans le stuff</small></h3>
     <div class="fm-ex">${cards}</div>
-    <h3 class="fm-h">Over <small>au-dessus du jet max, une ligne jusqu'à 101 de poids</small></h3>
+    <h3 class="fm-h">Over <small>au-dessus du jet max, une ligne jusqu'à 101 de poids avant la Résonance</small></h3>
     <div class="fm-ls">${overs.map(st => row(st, true)).join('') || '<p class="fm-none">Aucune ligne à monter sur cette pièce.</p>'}</div>
     <details class="fm-more"${others.length || was('.fm-more') ? ' open' : ''}><summary>Exo sur une autre stat${others.length ? ` (${others.length})` : ''}</summary>
       ${others.length ? `<div class="fm-ls">${others.map(l => row(l[0], false)).join('')}</div>` : ''}
       <p class="fm-add"><select id="fmst" aria-label="Stat de l'exo">${opts}</select><input type="number" id="fmval" inputmode="numeric" min="1" step="1" aria-label="Valeur de l'exo"><button type="button" class="btn" data-fmok${first ? '' : ' disabled'}>Ajouter</button></p>
       <p class="hint" id="fmhint"></p></details>
-    <details class="fm-rules"${was('.fm-rules') ? ' open' : ''}><summary>Règles de la forgemagie</summary><p class="note">Une ligne ne dépasse pas un poids de 101 et les over et exos d'une pièce partagent un budget de 101 (PA 100, PM 90, PO 51, invocation 30, % critique 10, % résistance 6, Vitalité 0,25…). Équipés, un seul PA, un seul PM et une seule PO exotiques comptent. Les valeurs s'ajoutent à la pièce telle qu'elle est, Apogée et Résonance comprises.</p></details>
+    <details class="fm-rules"${was('.fm-rules') ? ' open' : ''}><summary>Règles de la forgemagie</summary><p class="note">Une ligne ne dépasse pas un poids de 101 et les over et exos d'une pièce partagent un budget de 101 (PA 100, PM 90, PO 51, invocation 30, % critique 10, % résistance 6, Vitalité 0,25…). Ces limites se comptent avant la Résonance : fais tes exos et overs avant les cristaux, ils sont ensuite multipliés par le palier comme le reste de la pièce (×2 en Primordial). PA, PM, PO, % critique, invocations, % de résistance élémentaire et % Dommages d'armes ne sont pas multipliés. Équipés, un seul PA, un seul PM et une seule PO exotiques comptent. Tu saisis les valeurs telles qu'elles s'affichent sur la pièce, Apogée et Résonance comprises.</p></details>
     </div><div class="fm-ft"><button type="button" class="btn" data-fmx>Terminé</button></div>`;
   if (first) $('#fmst').value = first;
   fmHint();
@@ -2786,7 +2803,7 @@ function status(msg) {
 }
 function getWorker() {
   if (worker) return worker;
-  try { worker = new Worker('solver-v81.js'); } catch (e) { worker = null; return null; }
+  try { worker = new Worker('solver-v82.js'); } catch (e) { worker = null; return null; }
   worker.onmessage = onWorker;
   worker.onerror = ev => { ev.preventDefault(); worker = null; if (running) finishGen({ error: 'Le moteur de calcul n’a pas pu démarrer dans ce navigateur.' }); };
   return worker;
@@ -3080,7 +3097,7 @@ function acctDirty() {
 }
 function sbLoad() {
   if (SBP) return SBP;
-  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v81'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
+  SBP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'supabase.js?v=v82'; s.onload = res; s.onerror = rej; document.head.appendChild(s); })
     .then(() => (SB = window.supabase.createClient(SUPA.url, SUPA.key, { auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'easystuff-auth' } })));
   SBP.catch(() => { SBP = null; });
   return SBP;
@@ -3287,7 +3304,7 @@ paintControls();
 renderTable();
 status();
 if (ACC_ON) { if (ACC && ACC.uid) acctState('sync'); else paintAcct(); }
-fetch('data.json?v=v81').then(r => r.json()).then(d => {
+fetch('data.json?v=v82').then(r => r.json()).then(d => {
   E = new A(d);
   /* anciens multiplicateurs mesurés que la formule redonne maintenant (Anneau Poli, Bottes Grunob) : inutiles */
   let mig = false;
